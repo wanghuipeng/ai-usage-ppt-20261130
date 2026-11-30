@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <!-- Prism.js 代码高亮：使用本地 libs 目录，若无则用 CDN -->
+  <link href="libs/prism/prism-tomorrow.min.css" rel="stylesheet">
+  <script src="libs/prism/prism.min.js"></script>
+  <script src="libs/prism/prism-javascript.min.js"></script>
+  <script src="libs/prism/prism-typescript.min.js"></script>
+  <script src="libs/prism/prism-bash.min.js"></script>
+  <script src="libs/prism/prism-json.min.js"></script>
+  <style>
+    :root {
+      --bg-primary: #0D1117;
+      --bg-secondary: #161B22;
+      --bg-card: #161B22;
+      --accent-cyan: #00E5FF;
+      --accent-blue: #3B82F6;
+      --accent-purple: #8B5CF6;
+      --accent-pink: #ec4899;
+      --accent-orange: #f97316;
+      --accent-green: #10B981;
+      --accent-red: #F43F5E;
+      --text-primary: #FFFFFF;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --neon-glow: 0 0 20px rgba(0, 229, 255, 0.5);
+      --accent-primary: #00E5FF;
+      --accent-secondary: #3B82F6;
+      --gradient-accent: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.4);
+      --border-color: #30363D;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* ===== Slides Container ===== */
+    .slides-container {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: var(--bg-primary);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Grid Background ===== */
+    .grid-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+
+    /* ===== Slide Content Layout ===== */
+    .slide-content {
+      max-width: 1200px;
+      width: 95%;
+      margin: 0 auto;
+      padding: 60px 0;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 120px);
+    }
+
+    .slide-content h2,
+    .slide-content h3,
+    .slide-content p,
+    .slide-content ul,
+    .slide-content ol,
+    .slide-content .card,
+    .slide-content .two-col,
+    .slide-content .three-col,
+    .slide-content .code-block,
+    .slide-content .tag-container {
+      text-align: left;
+      width: 100%;
+    }
+
+    .slide-cover .slide-content {
+      text-align: center;
+      justify-content: center;
+    }
+
+    .slide-cover .slide-content>* {
+      text-align: center;
+    }
+
+    /* ===== Cover Slide ===== */
+    .slide-cover {
+      background: radial-gradient(ellipse at center, #1a1f35 0%, var(--bg-primary) 70%);
+    }
+
+    .slide-cover h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 60px rgba(0, 229, 255, 0.3);
+    }
+
+    .slide-cover .subtitle {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: 9999px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== Typography ===== */
+    h2 {
+      font-size: 2.2rem;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent-cyan);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      color: var(--accent-cyan);
+      margin: 1.2rem 0 0.8rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.5rem;
+      margin: 0.8rem 0;
+    }
+
+    li {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== Tags ===== */
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tag-cyan {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .tag-purple {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent-blue);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .tag-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .tag-orange {
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent-orange);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .tag-pink {
+      background: rgba(236, 72, 153, 0.15);
+      color: var(--accent-pink);
+      border: 1px solid rgba(236, 72, 153, 0.3);
+    }
+
+    /* ===== Cards ===== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin: 0.8rem 0;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--accent-cyan);
+    }
+
+    /* ===== Column Layouts ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .two-col img {
+      max-width: 100%;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* ===== Screenshots ===== */
+    .screenshot {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .screenshot:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 30px rgba(0, 229, 255, 0.3);
+    }
+
+    .screenshot-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 0.8rem;
+    }
+
+    .screenshot-small {
+      max-height: 160px;
+    }
+
+    /* ===== Delivery Gate (4.1.1) ===== */
+    .gate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin: 0;
+    }
+
+    .gate-shot {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .gate-shot img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      object-position: left top;
+      margin: 0;
+    }
+
+    .gate-shot figcaption {
+      font-size: 0.82rem;
+      line-height: 1.2;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .gate-num {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-right: 0.3rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gate-evi {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+    }
+
+    .gate-evi-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .gate-evi-item code {
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+    }
+
+    /* ===== Pet Plugin (3.1.3) ===== */
+    .pet-anim {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .pet-anim img {
+      width: 263px;
+      max-width: 100%;
+      max-height: none;
+      margin: 0;
+      background: #182129;
+    }
+
+    .pet-anim figcaption {
+      font-size: 0.82rem;
+      line-height: 1.2;
+      color: var(--text-secondary);
+    }
+
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 165px);
+      gap: 0.9rem;
+      justify-content: center;
+    }
+
+    .pet-grid img {
+      width: 165px;
+      height: 165px;
+      max-height: none;
+      margin: 0;
+    }
+
+    /* ===== Jira Toast (3.1.1) ===== */
+    .toast-anim {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1.1rem 0 0;
+    }
+
+    .toast-anim img {
+      width: 382px;
+      max-width: 100%;
+      max-height: none;
+      margin: 0;
+      background: #202226;
+    }
+
+    .toast-anim figcaption {
+      font-size: 0.82rem;
+      line-height: 1.2;
+      color: var(--text-secondary);
+    }
+
+    /* ===== Code Block ===== */
+    .code-block {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .code-block pre {
+      margin: 0;
+      background: transparent !important;
+    }
+
+    .code-block code {
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ===== Section Header ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(0, 229, 255, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    /* ===== TOC Toggle Button ===== */
+    .toc-toggle {
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      width: 40px;
+      height: 40px;
+      background: rgba(13, 17, 23, 0.95);
+      border: 1px solid #30363D;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 200;
+      transition: all 0.3s ease;
+      animation: toc-blink 2.5s ease-in-out infinite;
+    }
+
+    .toc-toggle:hover {
+      background: rgba(0, 229, 255, 0.2);
+      border-color: rgba(0, 229, 255, 0.5);
+      transform: scale(1.05);
+    }
+
+    @keyframes toc-blink {
+      0%,
+      100% {
+        box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+      }
+    }
+
+    .toc-toggle svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-cyan);
+    }
+
+    /* ===== TOC Panel ===== */
+    .toc-panel {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 100vh;
+      background: #0D1117;
+      border-right: 1px solid #30363D;
+      z-index: 300;
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toc-panel.open {
+      transform: translateX(0);
+    }
+
+    .toc-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 250;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .toc-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .toc-header {
+      padding: 20px;
+      border-bottom: 1px solid #30363D;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toc-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .toc-close {
+      width: 32px;
+      height: 32px;
+      background: transparent;
+      border: 1px solid #30363D;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toc-close:hover {
+      background: rgba(0, 229, 255, 0.2);
+      border-color: var(--accent-cyan);
+    }
+
+    .toc-close svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-secondary);
+    }
+
+    .toc-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+    }
+
+    .toc-group {
+      margin-bottom: 8px;
+    }
+
+    .toc-group-header {
+      padding: 10px 20px 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toc-group-header:hover {
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .toc-group-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(0, 229, 255, 0.15);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    .toc-group.open .toc-group-icon {
+      background: var(--accent-cyan);
+      color: #0D1117;
+    }
+
+    .toc-group-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .toc-group-arrow {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+    }
+
+    .toc-group.open .toc-group-arrow {
+      transform: rotate(90deg);
+    }
+
+    .toc-group-items {
+      display: none;
+      padding-left: 12px;
+    }
+
+    .toc-group.open .toc-group-items {
+      display: block;
+    }
+
+    .toc-item {
+      padding: 8px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      border-left: 2px solid transparent;
+      margin-left: 20px;
+    }
+
+    .toc-item:hover {
+      background: rgba(0, 229, 255, 0.08);
+    }
+
+    .toc-item.active {
+      background: rgba(0, 229, 255, 0.12);
+      border-left-color: var(--accent-cyan);
+    }
+
+    .toc-item-num {
+      width: 22px;
+      height: 22px;
+      background: rgba(0, 229, 255, 0.2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #00E5FF;
+      flex-shrink: 0;
+    }
+
+    .toc-item.active .toc-item-num {
+      background: var(--accent-cyan);
+      color: #0D1117;
+    }
+
+    .toc-item-title {
+      font-size: 0.85rem;
+      color: #E2E8F0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== Navigation ===== */
+    .nav-area {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      background: rgba(13, 17, 23, 0.95);
+      border: 1px solid #30363D;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(0, 229, 255, 0.2);
+      border-color: rgba(0, 229, 255, 0.5);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text-primary);
+    }
+
+    .page-indicator {
+      display: flex;
+      gap: 8px;
+    }
+
+    .page-dot {
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .page-dot:hover {
+      background: rgba(0, 229, 255, 0.5);
+    }
+
+    .page-dot.active {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+
+    /* ===== Page Number ===== */
+    .page-number {
+      position: fixed;
+      bottom: 30px;
+      right: 40px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      z-index: 100;
+    }
+
+    /* ===== Lightbox ===== */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 8px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .lightbox-close svg {
+      width: 24px;
+      height: 24px;
+      stroke: white;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      z-index: 10;
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: rgba(0, 229, 255, 0.3);
+    }
+
+    .lightbox-prev svg,
+    .lightbox-next svg {
+      width: 24px;
+      height: 24px;
+      stroke: white;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    /* ===== Photo Wall ===== */
+    .photo-wall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 500;
+      padding: 60px 40px 80px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .photo-wall.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .photo-wall-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .photo-wall-title {
+      font-size: 1.2rem;
+      color: var(--accent-cyan);
+    }
+
+    .photo-wall-close {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .photo-wall-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .photo-wall-close svg {
+      width: 20px;
+      height: 20px;
+      stroke: white;
+    }
+
+    .photo-wall-grid {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      overflow-y: auto;
+      justify-content: center;
+      align-content: flex-start;
+    }
+
+    .photo-wall-item {
+      max-width: calc(33.33% - 16px);
+      max-height: 250px;
+      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .photo-wall-item:hover {
+      border-color: var(--accent-cyan);
+      transform: scale(1.03);
+    }
+
+    .photo-wall-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ===== Slide Transition Animations ===== */
+    @keyframes titleSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide .slide-content>* {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .slide-content>h2 {
+      animation: titleSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active.slide-cover h1 {
+      animation: titleSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active .slide-content>*:not(h2):not(h1) {
+      opacity: 0;
+      animation: fadeInUp 0.5s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    .slide.active .slide-content>*:nth-child(2) {
+      animation-delay: 0.35s;
+    }
+
+    .slide.active .slide-content>*:nth-child(3) {
+      animation-delay: 0.45s;
+    }
+
+    .slide.active .slide-content>*:nth-child(4) {
+      animation-delay: 0.55s;
+    }
+
+    .slide.active .slide-content>*:nth-child(5) {
+      animation-delay: 0.65s;
+    }
+
+    .slide.active .slide-content>*:nth-child(n+6) {
+      animation-delay: 0.7s;
+    }
+
+    .slide.active.slide-cover .slide-content>* {
+      animation-delay: 0s !important;
+      opacity: 1 !important;
+    }
+
+    /* ===== Overview Cards ===== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .overview-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: left;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .overview-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 12px;
+      padding: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+      background-size: 200% 100%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: none;
+    }
+
+    .overview-card:hover::before {
+      opacity: 1;
+      animation: border-flow 1.5s linear infinite;
+    }
+
+    .overview-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+    }
+
+    @keyframes border-flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .workflow-step {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .workflow-step.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .workflow-arrow {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .workflow-arrow.visible {
+      opacity: 1;
+    }
+
+    .overview-card h3 {
+      margin: 0 0 0.8rem;
+      font-size: 1.2rem;
+    }
+
+    .overview-card p {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* ===== Timeline ===== */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin: 1.5rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.3rem;
+      width: 12px;
+      height: 12px;
+      background: var(--accent-cyan);
+      border-radius: 50%;
+      transform: translateX(-5px);
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    /* ===== Highlight Box ===== */
+    .highlight-box {
+      background: rgba(0, 229, 255, 0.1);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 1rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      width: 100%;
+    }
+
+    .highlight-box.orange {
+      background: rgba(249, 115, 22, 0.1);
+      border-left-color: var(--accent-orange);
+    }
+
+    .highlight-box.green {
+      background: rgba(16, 185, 129, 0.1);
+      border-left-color: var(--accent-green);
+    }
+
+    .highlight-box p {
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .highlight-box ul {
+      width: auto;
+    }
+
+    /* ===== Flow Steps ===== */
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+
+    .flow-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .flow-arrow {
+      color: var(--accent-cyan);
+      font-size: 1.2rem;
+    }
+
+    /* ===== Process Diagram ===== */
+    .process-diagram {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .process-node {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      margin: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--accent-cyan);
+    }
+
+    .process-arrow-down {
+      text-align: center;
+      color: var(--accent-cyan);
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+
+      .two-col,
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+
+      .slide-cover h1 {
+        font-size: 2.5rem;
+      }
+
+      .slide-content {
+        padding: 40px 0;
+      }
+
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== TOC Toggle ===== -->
+  <button class="toc-toggle" onclick="toggleTOC()" title="目录 (T)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+  <!-- ===== TOC Overlay ===== -->
+  <div class="toc-overlay" onclick="toggleTOC()"></div>
+
+  <!-- ===== TOC Panel ===== -->
+  <nav class="toc-panel" id="tocPanel">
+    <div class="toc-header">
+      <span class="toc-title">目录导航</span>
+      <button class="toc-close" onclick="toggleTOC()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="toc-content" id="tocContent">
+      <!-- JS 动态生成 -->
+    </div>
+  </nav>
+
+  <!-- ===== Slides Container ===== -->
+  <div class="slides-container" id="slidesContainer">
+
+    <style>
+      .plugin-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        width: 100%;
+      }
+      @media (max-width: 768px) {
+        .plugin-grid { grid-template-columns: 1fr; }
+      }
+
+      /* 交付闸口：4 次人工确认（整页大图） */
+      .gate-board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 1.4rem;
+        width: 100%;
+      }
+      .gate-board figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .gate-board figcaption {
+        font-size: 0.92rem;
+        line-height: 1.3;
+        color: var(--text-secondary);
+        text-align: left;
+      }
+      .gate-board img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 229, 255, 0.3);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        cursor: zoom-in;
+        display: block;
+        transition: all 0.3s ease;
+      }
+      .gate-board img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 6px 30px rgba(0, 229, 255, 0.3);
+      }
+      @media (max-width: 768px) {
+        .gate-board { grid-template-columns: 1fr; }
+      }
+    </style>
+
+    <!-- Slide 1: 封面 -->
+    <section class="slide slide-cover active" data-slide="1" data-title="封面">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h1>近两个月 AI 使用情况</h1>
+        <div class="tech-badge" style="margin-top: 30px;">汇报人 · 王会鹏</div>
+      </div>
+    </section>
+
+    <!-- Slide 2: 内容概览 -->
+    <section class="slide" data-slide="2" data-title="内容概览">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>内容概览</h2>
+        <div class="overview-grid">
+          <div class="overview-card">
+            <h3>一、AI 使用情况</h3>
+            <p>主力 Agent 与模型、60 天用量数据概况</p>
+          </div>
+          <div class="overview-card">
+            <h3>二、主要工作场景</h3>
+            <p>业务联调 22.3% · 工程化治理 43.3% · 缺陷修复 15.6%</p>
+          </div>
+          <div class="overview-card">
+            <h3>三、技术工具运用心得</h3>
+            <p>开发DSH插件 2 个、提示词工程 9 条约束、Harness 工程、多模型开发</p>
+          </div>
+          <div class="overview-card" style="grid-column:span 2">
+            <h3>四、实战提效情况</h3>
+            <p style="margin-bottom:.45rem">可复用 Skill：沉淀 8 个，其中 5 个已具备团队共享条件</p>
+            <p style="margin-bottom:.45rem">工作流提效：jira-to-deploy 交付链路从 6 步压到 3 步</p>
+            <p>回放平台：把「难以复现」变成「精准可追溯」</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: AI 使用情况 · 主力配置 -->
+
+    <!-- Slide 4: 用量数据看板 -->
+    <section class="slide" data-slide="3" data-title="AI 使用情况 · 主力配置">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">🤖</div>
+          <h2>1. AI 使用情况</h2>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3>主力配置</h3>
+            <ul>
+              <li>主力 Agent：<strong>Deepseek Harness</strong></li>
+              <li>主力模型：<strong>Deepseek-V4.1-Flash</strong> · <strong>MiniMax-V3.1-Flash</strong></li>
+              <li>主要项目：蛋白生产系统、会员中心系统、招标管理系统、网盘系统…</li>
+            
+            </ul>
+            <div class="tag-container">
+              <span class="tag tag-cyan">Deepseek Harness</span>
+              <span class="tag tag-purple">Deepseek-V4.1-Flash</span>
+              <span class="tag tag-green">MiniMax-V3.1-Flash</span>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>统计窗口</h3>
+              <ul>
+                <li>60 自然日 / 40 工作日 / 40 活跃天（37 天落在工作日）</li>
+                <li>窗口 2026-09-28 ~ 2026-11-26（含末日）</li>
+                <li>数据起点 <strong>2026-10-08</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Slide 5: 用量报表 · 原始截图 -->
+    <section class="slide" data-slide="4" data-title="用量看板">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>用量看板</h2>
+        <div class="three-col">
+          <div class="card">
+            <h3>Token 用量趋势</h3>
+            <img src="images/usage-1.png" alt="总 Token 用量趋势" class="screenshot screenshot-small" onclick="openLightbox(this)">
+          </div>
+          <div class="card">
+            <h3>工具与模型用量</h3>
+            <img src="images/usage-2.png" alt="按平台比较总 Token" class="screenshot screenshot-small" onclick="openLightbox(this)">
+          </div>
+          <div class="card">
+            <h3>项目分布</h3>
+            <img src="images/usage-3.png" alt="按项目比较总 Token" class="screenshot screenshot-small" onclick="openLightbox(this)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5" data-title="用量数据看板">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>用量数据</h2>
+        <div class="overview-grid">
+          <div class="overview-card">
+            <h3>6,986.4M</h3>
+            <p>Token 总量<br>输入 250.5M / 输出 27.3M / 缓存读 6,705.6M</p>
+          </div>
+          <div class="overview-card">
+            <h3>96.4%</h3>
+            <p>缓存命中率<br>成本结构的主变量</p>
+          </div>
+          <div class="overview-card">
+            <h3>321</h3>
+            <p>AI 工作会话<br>Claude Code 189 + DSH 49 + WorkBuddy 83</p>
+          </div>
+          <div class="overview-card">
+            <h3>1,045</h3>
+            <p>有效提问<br>已剔除系统注入、中断、纯图片</p>
+          </div>
+          <div class="overview-card">
+            <h3>797 次</h3>
+            <p>代码提交<br>扫描 52 个仓库，14 个有提交</p>
+          </div>
+          <div class="overview-card">
+            <h3>+73,588 / −22,746</h3>
+            <p>代码变更行数<br>净增约 5.1 万行</p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: 主要工作场景 · 总览 -->
+    <section class="slide" data-slide="6" data-title="主要工作场景 · 总览">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">🎯</div>
+          <h2>2. 主要工作场景</h2>
+        </div>
+        <div class="three-col">
+          <div class="card">
+            <h3>业务功能与接口联调</h3>
+          </div>
+          <div class="card">
+            <h3>工程化与分支治理</h3>
+          </div>
+          <div class="card">
+            <h3>存量缺陷修复与 UI 优化</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: 2.1 业务功能与接口联调 -->
+    <section class="slide" data-slide="7" data-title="业务功能与接口联调">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>2.1. 业务功能与接口联调（233 条 · 22.3%）</h2>
+        <div class="two-col">
+          <div>
+            <h3>典型任务链</h3>
+            <div class="flow-steps">
+              <span class="flow-step">读 Jira 单</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-step">改页面</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-step">自测</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-step">提 MR</span>
+            </div>
+            <p>AI 承担的部分：读单、定位文件、批量改写、生成自检脚本。</p>
+            <div class="highlight-box">
+              <p>22.3% 的提问集中在业务联调，但改动量占比更高——两个重业务系统吃掉了大部分代码增删。</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>蛋白生产系统</h3>
+              <p><strong>323 次提交</strong>　+12,181 / −3,566</p>
+            </div>
+            <div class="card">
+              <h3>会员中心系统</h3>
+              <p><strong>229 次提交</strong>　+11,940 / −7,865</p>
+            </div>
+            <div class="card">
+              <h3>合计</h3>
+              <p>两个系统贡献了 552 次提交，占全部 797 次提交的 69.3%。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: 2.2 工程化与分支治理 -->
+    <section class="slide" data-slide="8" data-title="工程化与分支治理">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>2.2. 工程化与分支治理（453 条 · 43.3%）</h2>
+        <div class="two-col">
+          <div class="card">
+            <h3>Git 分支工程化</h3>
+            <p><strong>228 条</strong></p>
+            <p>分支创建、合并冲突、cherry-pick、多仓库同步</p>
+          </div>
+          <div class="card">
+            <h3>工具链 &amp; Skill 建设</h3>
+            <p><strong>225 条</strong></p>
+            <p>DSH基建、脚手架、构建脚本、审计闭环、Skill 打磨</p>
+          </div>
+        </div>
+        <div class="highlight-box orange">
+          <p>核心发现：近一半对话花在「让工程跑起来」，而不是写业务代码。瓶颈不在编码速度，在分支合并、环境配置、审计闭环这些协作摩擦上。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: 2.3 存量缺陷修复与 UI 优化 -->
+    <section class="slide" data-slide="9" data-title="存量缺陷修复与 UI 优化">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>2.3. 存量缺陷修复与 UI 优化（163 条 · 15.6%）</h2>
+        <div class="three-col">
+          <div class="card">
+            <h3>Bug 排查</h3>
+            <p><strong>105 条</strong></p>
+            <p>复现路径、日志定位、最小修复</p>
+          </div>
+          <div class="card">
+            <h3>UI 样式适配</h3>
+            <p><strong>41 条</strong></p>
+            <p>视觉稿比对、组件样式覆盖</p>
+          </div>
+          <div class="card">
+            <h3>组件抽取</h3>
+            <p><strong>17 条</strong></p>
+            <p>重复逻辑归并、接口收敛</p>
+          </div>
+        </div>
+        <div class="highlight-box green">
+          <p>这一类单条耗时最长。AI 的价值不在「一把改完」，而在「先复现、再定位、后小步改」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10: 3. 技术工具运用心得 · 总览 -->
+    <section class="slide" data-slide="10" data-title="技术工具运用心得 · 总览">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">🔧</div>
+          <h2>3. 技术工具运用心得</h2>
+        </div>
+        <div class="three-col">
+          <div class="card">
+            <h3>自建插件与工具链</h3>
+          </div>
+          <div class="card">
+            <h3>提示词工程 · 两组约束</h3>
+          </div>
+          <div class="card">
+            <h3>Harness 工程与多模型</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: 3.1 自建插件 -->
+    <section class="slide" data-slide="11" data-title="技术工具运用：插件">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">🔧</div>
+          <h2>3.1. 技术工具运用：插件</h2>
+        </div>
+        <div class="plugin-grid">
+          <div class="card">
+            <h3>插件增强：DSH-better-sidebar</h3>
+            <p>增加全局搜索、编辑等功能，让智能体更好用，承担 AI IDE 的能力。</p>
+          </div>
+          <div class="card">
+            <h3>释放内置插件：自动化任务模块</h3>
+            <p>可设自动化巡检，例如 Jira 待办巡检每 1 小时一次。</p>
+          </div>
+          <div class="card">
+            <h3>自建插件：桌面宠物插件</h3>
+            <p>跨工作空间全局会话忙碌状态指示器——「AI 还在不在干活」的屏幕挂件。</p>
+          </div>
+          <div class="card">
+            <h3>自建插件：技能 &amp; MCP 调用记录</h3>
+            <p>记录当前会话中使用到哪些 Skill、MCP。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: 3.1.1 技能与 MCP 调用记录 -->
+    <section class="slide" data-slide="12" data-title="自动化任务模块">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>3.1.1 自动化任务模块</h2>
+        <div class="two-col">
+          <div>
+            <h3>自动化巡检</h3>
+            <ul>
+              <li>可按任意级（月、天、时等等）频率跑固定巡检</li>
+              <li>示例：Jira 待办巡检，每 1 小时扫一次我名下的待办与状态变化</li>
+            </ul>
+          </div>
+          <div>
+            <div class="card">
+                <div class="screenshot-container">
+                <img src="images/auto-task-3.png" alt="Jira 待办巡检规则与 1 小时重复间隔" class="screenshot screenshot-small" onclick="openLightbox(this)">
+                   <img src="images/jira-toast.png" alt="Jira 待办提醒浮窗：按状态分组统计与单号清单" class="screenshot" onclick="openLightbox(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: 3.1.2 自动化任务模块 -->
+    <section class="slide" data-slide="13" data-title="技能与 MCP 调用记录">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>3.1.2 技能 &amp; MCP 调用记录</h2>
+        <div class="two-col">
+          <div>
+            <h3>记录每一次调用</h3>
+            <ul>
+              <li>哪个 Skill、MCP 被调用，哪些是内置的、哪些是自建的，全部留痕</li>
+              <li>调用频次作为判断依据，高频的重复 Skill、MCP 是否值得固化成任务链或者工作流编排</li>
+            </ul>
+          </div>
+          <div>
+            <div class="card">
+              <img src="images/skill-mcp.png" style="max-height:300px" alt="技能与 MCP 调用记录：技能 3 个（git-commit-conventions / using-superpowers / systematic-debugging）、MCP 1 个（playwright）" class="screenshot" onclick="openLightbox(this)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Slide 12: 3.1.4 桌面宠物插件 -->
+    <section class="slide" data-slide="14" data-title="桌面宠物插件">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>3.1.3. 桌面宠物插件</h2>
+        <p>跨工作空间全局会话忙碌状态指示器——回答一个每天都有人问的问题：「AI 还在不在干活？」</p>
+          <div>
+            <figure class="pet-anim">
+              <img src="images/panda-pet.gif" alt="桌面宠物挂件循环动画（109 帧）" class="screenshot" onclick="openLightbox(this)">
+            </figure>
+          </div>
+        <div class="highlight-box">
+          <p>状态源是全局的：不管当前在哪个工作空间的哪个会话，挂件显示的是「全局是否还有活着的任务」。</p>
+      </div>
+    </section>
+
+    <!-- Slide 13: 3.2 提示词工程 · 两组约束 -->
+    <section class="slide" data-slide="15" data-title="提示词工程 · 两组约束">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">✍️</div>
+          <h2>3.2. 智能体使用心得：提示词工程</h2>
+        </div>
+        <div class="two-col" style="align-items:stretch">
+          <div class="card">
+            <h3>编码规则 · 4 个约束</h3>
+            <ul>
+              <li><strong>编码前先思考</strong>：不假设、暴露困惑与权衡</li>
+              <li><strong>简单优先</strong>：最少代码，不做投机性抽象</li>
+              <li><strong>精准修改</strong>：只碰必须改的部分</li>
+              <li><strong>目标驱动执行</strong>：先定可验证的成功标准</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Agent 提示词规范 · 5 个约束</h3>
+            <ul>
+              <li><strong>角色设定</strong>：顶尖专家；准确率优先于认可度；直言不讳、好辩；不搞免责声明和赞美</li>
+              <li><strong>强制标注</strong>：每句主张打标签 <code>[KNOWN]</code> / <code>[COMPUTED]</code> / <code>[INFERRED]</code> / <code>[GUESS]</code></li>
+              <li><strong>置信度分级</strong>：高 ≥80% · 中 50–80% · 低 20–50% · 极低 &lt;20%；没依据标 <code>[UNKNOWN]</code></li>
+              <li><strong>防幻觉</strong>：不知道就在第一行写「我不知道」，不埋藏、不编造，禁止捏造引文</li>
+              <li><strong>反谄媚红线</strong>：遇「过于优雅、单一模式解释一切、没证据就同意反驳」等红旗，删细节、标 <code>[GUESS]</code> 或直说不知道</li>
+            </ul>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:1.1rem">
+          <div>
+            <p style="color:var(--text-secondary);font-size:.85rem">来源：<code>andrej-karpathy-skills</code>——专治 LLM 编码「想当然、写复杂、乱改动、没法验证」。</p>
+          </div>
+          <div>
+            <p style="color:var(--text-secondary);font-size:.85rem">来源：李开复的 Claude 全局提示词，核心只有一句——逼 AI 说实话、摆证据、不奉承。</p>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:1.1rem">
+          <p>虽是提示词工程，实际执行了一部分 Harness 的职能：智能体本身在变强，模型本身也在变强，提示词承担的是「把强模型约束在正确轨道上」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 14: 3.2 效果 -->
+
+    <!-- Slide 15: 3.3 Harness 工程 -->
+    <section class="slide" data-slide="16" data-title="Harness 使用心得">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>3.3. Harness 使用心得：为什么优先同厂组合</h2>
+        <div class="two-col">
+          <div>
+            <h3>选择策略</h3>
+            <p>智能体优先选「同厂 Harness + 自家模型」的组合，性价比最高、最稳。</p>
+            <div class="highlight-box green">
+              <p>缓存机制、Agent Loop、记忆全部对齐，更容易拿到高命中率、少踩坑，Agent 闭环表现更好。</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>落到数据上</h3>
+              <ul>
+                <li>缓存命中率 <strong>96.4%</strong>，成本结构的最主要变量</li>
+                <li>321 个会话里 DSH 占 49 个，却承担 65.1% 的 Token 用量</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 18: 3.4 多模型开发模式 -->
+    <section class="slide" data-slide="17" data-title="模型使用心得：多模型、多模态开发模式">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>3.4. 模型使用心得：多模型、多模态开发模式</h2>
+        <div class="two-col">
+          <div>
+            <div class="card" style="margin-top:.8rem">
+              <h3>按模型优势分工</h3>
+              <p>在同一智能体中，按模型各自的优势并行处理不同任务，而不是所有活都压给一个模型。</p>
+            </div>
+            <div class="card" style="margin-top:1rem">
+              <h3>模型能力变强</h3>
+              <p>只要把边界条件在开头一次性交代清楚后，大概率能够实现：一个需求一次讲明白、一次生成——返工次数明显下降。</p>
+            </div>
+            <div class="card" style="margin-top:.8rem">
+              <h3>视觉模型多用</h3>
+              <p>「看图说话」比文字描述快，准。</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="screenshot-container" style="flex-direction:column;gap:.7rem">
+                <img src="images/multimodel.png" alt="切到 DeepSeek-V4.1-Flash" class="screenshot" style="max-height:230px" onclick="openLightbox(this)">
+                <img src="images/misc-2.png" alt="切到 MiniMax-M3.1-Flash" class="screenshot" style="max-height:230px" onclick="openLightbox(this)">
+                <div style="width:100%;margin-top:.3rem">
+                  <img src="images/erp-abnormal-status.png" alt="ERP 蛋白生产：新增异常状态筛选与运营反馈" class="screenshot" style="max-height:240px" onclick="openLightbox(this)">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 18: 4. 实战提效情况 · 总览 -->
+    <section class="slide" data-slide="18" data-title="实战提效情况 · 总览">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">📦</div>
+          <h2>4. 实战提效情况</h2>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3>8 个 Skill</h3>
+          </div>
+          <div class="card">
+            <h3>1 个 回放平台</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 16: 4.1 沉淀 Skill -->
+    <section class="slide" data-slide="19" data-title="沉淀可复用 Skill">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">📦</div>
+          <h2>4.1. 沉淀可复用 Skill：8 个</h2>
+        </div>
+        <div class="three-col">
+          
+          <div class="card">
+            <h3>ai-usage-summary<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-10-13</span></h3>
+            <p>汇总 AI 工具用量，按团队模板产出使用情况报告。</p>
+            <p><span class="tag tag-green">已分享</span></p>
+          </div>
+          <div class="card">
+            <h3>jira-task-count<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-03</span></h3>
+            <p>查看 Jira 上绑在自己身上的所有任务与状态。</p>
+            <p><span class="tag tag-green">已分享</span></p>
+          </div>
+          <div class="card">
+            <h3>hindsight-seed-repos<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-04</span></h3>
+            <p>把本地 git 仓库历史与知识页灌进 Hindsight per-repo bank。</p>
+            <p><span class="tag tag-green">已分享</span></p>
+          </div>
+          
+          <div class="card">
+            <h3>audit-remediation-loop<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-24</span></h3>
+            <p>审计项闭环：核实 → 修复 → 自测 → 写回。</p>
+            <p><span class="tag tag-orange">项目专用</span></p>
+          </div>
+          <div class="card">
+            <h3>dsh-archive-cleanup<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-25</span></h3>
+            <p>清理 DSH 已归档会话的磁盘占用。</p>
+            <p><span class="tag tag-orange">项目专用</span></p>
+          </div>
+          <div class="card">
+            <h3>session-replay-deploy<span class="tag tag-purple" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-30</span></h3>
+            <p>自动部署录制回放平台。</p>
+            <p><span class="tag tag-orange">项目专用</span></p>
+          </div>
+          <div class="card">
+            <h3>playwright-verify<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-09-22</span></h3>
+            <p>基于 Playwright 的实证式功能验证：录屏、造数据、快照、报告。</p>
+            <p><span class="tag tag-cyan">可共享</span></p>
+          </div>
+          <div class="card">
+            <h3>jira-to-deploy<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-15</span></h3>
+            <p>按 Jira 工单交付前端标准流程：读单 → 契约 → 实现 → 自检 → 提交 → 构建 test → 证据链。</p>
+            <p><span class="tag tag-cyan">可共享</span></p>
+          </div>
+          <div class="card">
+            <h3>团队可复用性</h3>
+            <p><strong>8 个已沉淀</strong>，其中 <strong>5 个</strong>具备团队共享条件、<strong>3 个</strong>已分享给团队。</p>
+            <p><span class="tag tag-green">已分享 3</span><span class="tag tag-orange">项目专用 3</span><span class="tag tag-cyan">可共享 5</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <section class="slide" data-slide="20" data-title="自检产物与交付闸口">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>4.1.1. playwright-verify：实证式功能验证</h2>
+     
+          
+          <div>
+            <h3>自检产物 · 三件能点开的证据</h3>
+            <img src="images/pv.png" alt="REPORT.md、verify.mp4、关键帧与快照" class="screenshot" onclick="openLightbox(this)">
+            <div class="gate-evi">
+              <div class="gate-evi-item"><code>REPORT.md</code><span>报告</span></div>
+              <div class="gate-evi-item"><code>xxx.mp4</code><span>录屏</span></div>
+              <div class="gate-evi-item"><code>xxx.png</code><span>关键帧</span></div>
+            </div>
+          </div>
+        </div>
+
+    </section>
+    
+    <!-- Slide 17: 4.1.2 jira-to-deploy 工作流 -->
+    <section class="slide" data-slide="21" data-title="jira-to-deploy 工作流">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>4.1.2. jira-to-deploy：交付链路 6 → 3</h2>
+        <h3>以前 · 6 步 · 任务链</h3>
+        <div class="flow-steps">
+          <span class="flow-step">① 人工理解需求（深）</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">② 人复述需求给 AI</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">③ AI Coding</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">④ AI 自动化测试</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">⑤ 人再测一遍</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">⑥ 提交代码</span>
+        </div>
+        <h3>现在 · 3 步 · 预定义工作流</h3>
+        <div class="flow-steps">
+          <span class="flow-step">① 人工理解需求（浅）</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">② 调用 jira-to-deploy skill</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">③ 人再测一遍</span>
+        </div>
+        <p>按需调用skill、mcp：<code>jira-task-delivery</code> 、<code>torna-api-extractor</code> 、 <code>playwright-verify</code> 、 <code>playwright</code> 、 <code>git-commit-conventions</code> 等</p>
+      </div>
+      
+    </section>
+
+    <!-- Slide 22: 4.1.3 交付闸口 · 4 次人工确认（原 slide 21 下半部分，独立成页） -->
+    <section class="slide" data-slide="22" data-title="交付闸口：4 次人工确认">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h2>4.1.3. 交付闸口：AI 只停 4 次</h2>
+        <p>Coding 前 1 问、交付前 2 问、交付后 1 问 —— 其余环节全部自动推进，人只在闸口上做判断。</p>
+        <div class="gate-board">
+          <figure>
+            <figcaption><span class="gate-num">01</span>Coding 前 · 需求理解确认</figcaption>
+            <img src="images/jira-1.png" alt="需求理解确认：AI 先复述需求与待确认项，等人工拍板" onclick="openLightbox(this)">
+          </figure>
+          <figure>
+            <figcaption><span class="gate-num">02</span>交付前 · 验证方式</figcaption>
+            <img src="images/jira-2.png" alt="验证方式：本轮改动要不要跑自测" onclick="openLightbox(this)">
+          </figure>
+          <figure>
+            <figcaption><span class="gate-num">03</span>交付前 · 验证结论</figcaption>
+            <img src="images/jira-3.png" alt="验证结论：认可即进入交付动作" onclick="openLightbox(this)">
+          </figure>
+          <figure>
+            <figcaption><span class="gate-num">04</span>交付后 · 工单状态</figcaption>
+            <img src="images/jira-5.png" alt="工单状态：开发完成 → 测试" onclick="openLightbox(this)">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 18: 4.2 回放平台 -->
+    <section class="slide" data-slide="23" data-title="回放平台：痛点与成本">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <div class="section-header">
+          <div class="section-icon">🎬</div>
+          <h2>4.2. 回放平台：痛点与成本</h2>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3>4.2.1. 解决的痛点</h3>
+            <ul>
+              <li>用户报错，前端在本地复现不出来</li>
+              <li>即便给了截图，也常常表述不清</li>
+              <li>前端交互复杂，口述难以复现操作序列</li>
+            </ul>
+           
+          
+          </div>
+          <div>
+            <h3>4.2.2. 成本</h3>
+            <ul>
+              <li><strong>沟通成本</strong>：省掉研发与用户来回确认</li>
+              <li><strong>开发成本</strong>：总工时一天（技术调研 + 3 个版本迭代 + 部署）</li>
+              <li><strong>排错成本</strong>：按回放定位用户类型、平台，无需用户提供账号 / 分析方案 ID</li>
+            </ul>
+           
+          </div>
+         
+        </div>
+        <div class="highlight-box">
+              <p>平台把页面操作从「难以复现 / 靠猜测」变成「精准可追溯」——报障时直接调出该次会话的完整操作录像。</p>
+             </div>
+      </div>
+    </section>
+    <section class="slide" data-slide="24" data-title="回放平台：回放实拍">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h3>4.2.3. 用户操作逐帧可查</h3>
+        <div class="two-col">
+          <div>
+            <h4 style="margin-top:1rem;margin-bottom:20px">数据生产交付系统</h4>
+            <img src="images/replay-3.png" style="max-height:200px" alt="会话回放详情：2,033 事件、1.5MB、可 8x 播放" class="screenshot" onclick="openLightbox(this)">
+          </div>
+          <div>
+            <h4 style="margin-top:1rem;margin-bottom:20px">会员中心系统</h4>
+            <img src="images/replay-4.png" style="max-height:200px" alt="会话回放详情：生物信息分析填单页 418KB 操作序列" class="screenshot" onclick="openLightbox(this)">
+          </div>
+        </div>
+         <div class="card">
+              <h3>平台入口</h3>
+              <p><a href="http://110.42.184.111:8787/admin" target="_blank" style="color:#94a3b8">http://110.42.184.111:8787/admin</a> 可同时监控销售端与用户端</p>
+            </div>
+      </div>
+    </section>
+
+    <!-- Slide 19: Q&A -->
+    <section class="slide slide-cover" data-slide="25" data-title="Q &amp; A">
+      <div class="grid-bg"></div>
+      <div class="slide-content">
+        <h1>感谢聆听</h1>
+        <div class="tech-badge" style="margin-top: 30px;">Q &amp; A</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== Navigation ===== -->
+  <div class="nav-area">
+    <button class="nav-btn" onclick="prevSlide()" title="上一页 (←)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <div class="page-indicator" id="pageIndicator"></div>
+    <button class="nav-btn" onclick="nextSlide()" title="下一页 (→)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===== Page Number ===== -->
+  <div class="page-number" id="pageNumber">1 / 8</div>
+
+  <!-- ===== Lightbox ===== -->
+  <div class="lightbox" id="lightbox" onclick="handleLightboxClick(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button class="lightbox-prev" id="lightboxPrev" onclick="prevLightboxImage(event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <button class="lightbox-next" id="lightboxNext" onclick="nextLightboxImage(event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+    <img src="" alt="Lightbox" id="lightboxImg">
+  </div>
+
+  <!-- ===== Photo Wall ===== -->
+  <div class="photo-wall" id="photoWall">
+    <div class="photo-wall-header">
+      <span class="photo-wall-title">图片浏览 (↑↓ 切换)</span>
+      <button class="photo-wall-close" onclick="closePhotoWall()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="photo-wall-grid" id="photoWallGrid"></div>
+  </div>
+
+  <script>
+    // ===== TOC Data =====
+    // 按实际内容替换此数据结构：
+    // - 每个 group 代表一个分类（对应目录中的可展开/折叠组）
+    // - items 中的 index 对应 slide 的序号（从0开始）
+    const tocData = [
+      {
+        title: '封面', icon: '🏠',
+        items: [{ index: 0, title: '近两个月 AI 使用情况' }]
+      },
+      {
+        title: '内容概览', icon: '📋',
+        items: [{ index: 1, title: '内容概览' }]
+      },
+      {
+        title: '一、AI 使用情况', icon: '🤖',
+        items: [
+          { index: 2, title: '主力配置与统计窗口' },
+          { index: 3, title: '用量看板' },
+          { index: 4, title: '用量数据' }
+        ]
+      },
+      {
+        title: '二、主要工作场景', icon: '🎯',
+        items: [
+          { index: 5, title: '三场景总览' },
+          { index: 6, title: '2.1 业务功能与接口联调' },
+          { index: 7, title: '2.2 工程化与分支治理' },
+          { index: 8, title: '2.3 缺陷修复与 UI 优化' }
+        ]
+      },
+      {
+        title: '三、技术工具运用心得', icon: '🔧',
+        items: [
+          { index: 9, title: '技术工具总览' },
+          { index: 10, title: '3.1 技术工具运用：插件' },
+          { index: 11, title: '3.1.1 自动化任务模块' },
+          { index: 12, title: '3.1.2 技能与 MCP 调用记录' },
+          { index: 13, title: '3.1.3 桌面宠物插件' },
+          { index: 14, title: '3.2 提示词工程 · 约束' },
+          { index: 15, title: '3.3 Harness 使用心得' },
+          { index: 16, title: '3.4 多模型、多模态' }
+        ]
+      },
+      {
+        title: '四、实战提效情况', icon: '📦',
+        items: [
+          { index: 17, title: '实战提效总览' },
+          { index: 18, title: '4.1 沉淀 8 个 Skill' },
+          { index: 19, title: '4.1.1 自检产物与闸口' },
+          { index: 20, title: '4.1.2 交付链路 6→3→1' },
+          { index: 21, title: '4.1.3 交付闸口：4 次人工确认' },
+          { index: 22, title: '4.2 回放平台：痛点与成本' },
+          { index: 23, title: '4.2 回放平台：回放实拍' }
+        ]
+      },
+      {
+        title: '总结', icon: '💬',
+        items: [{ index: 24, title: 'Q & A' }]
+      }
+    ];
+
+    let currentSlide = 1;
+    const totalSlides = document.querySelectorAll('.slide').length;
+    let currentPhotoIndex = 0;
+    let photoWallImages = [];
+
+    // ===== Initialize =====
+    function init() {
+      // 设置当前日期
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+      const dateEl = document.getElementById('currentDate');
+      if (dateEl) dateEl.textContent = dateStr;
+
+      generateTOC();
+      generatePageIndicator();
+      updateSlide();
+      if (typeof Prism !== 'undefined') Prism.highlightAll();
+    }
+
+    // ===== Generate TOC =====
+    function generateTOC() {
+      const tocContent = document.getElementById('tocContent');
+      tocContent.innerHTML = tocData.map((group, groupIndex) => `
+        <div class="toc-group">
+          <div class="toc-group-header" onclick="toggleTOCGroup(this)">
+            <div class="toc-group-icon">${group.icon}</div>
+            <span class="toc-group-title">${group.title}</span>
+            <span class="toc-group-arrow">▶</span>
+          </div>
+          <div class="toc-group-items">
+            ${group.items.map(item => `
+              <div class="toc-item" onclick="goToSlide(${item.index + 1})">
+                <span class="toc-item-num">${item.index + 1}</span>
+                <span class="toc-item-title">${item.title}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ===== Generate Page Indicator =====
+    function generatePageIndicator() {
+      const indicator = document.getElementById('pageIndicator');
+      indicator.innerHTML = '';
+      for (let i = 1; i <= totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'page-dot' + (i === 1 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        indicator.appendChild(dot);
+      }
+    }
+
+    // ===== Toggle TOC =====
+    function toggleTOC() {
+      document.getElementById('tocPanel').classList.toggle('open');
+      document.querySelector('.toc-overlay').classList.toggle('open');
+    }
+
+    // ===== Toggle TOC Group =====
+    function toggleTOCGroup(header) {
+      header.parentElement.classList.toggle('open');
+    }
+
+    // ===== Update Slide =====
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach((slide, index) => {
+        slide.classList.remove('active');
+        if (index + 1 === currentSlide) {
+          slide.classList.add('active');
+        }
+      });
+
+      document.querySelectorAll('.page-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index + 1 === currentSlide);
+      });
+
+      document.getElementById('pageNumber').textContent = `${currentSlide} / ${totalSlides}`;
+
+      document.querySelectorAll('.toc-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      const groupIndex = tocData.findIndex(g => g.items.some(item => item.index + 1 === currentSlide));
+      if (groupIndex !== -1) {
+        document.querySelectorAll('.toc-group')[groupIndex].classList.add('open');
+        const itemEl = document.querySelector(`.toc-item[onclick="goToSlide(${currentSlide})"]`);
+        if (itemEl) itemEl.classList.add('active');
+      }
+
+      if (typeof Prism !== 'undefined') Prism.highlightAll();
+
+      // 触发工作流步骤动画（当进入包含 workflow-step 的页面时）
+      animateWorkflowSteps();
+    }
+
+    function animateWorkflowSteps() {
+      const steps = document.querySelectorAll('.workflow-step');
+      const arrows = document.querySelectorAll('.workflow-arrow');
+      let delay = 0;
+      const stepDelay = 400;
+
+      steps.forEach((step, index) => {
+        setTimeout(() => {
+          step.classList.add('visible');
+        }, delay);
+        delay += stepDelay;
+
+        if (index < arrows.length) {
+          setTimeout(() => {
+            arrows[index].classList.add('visible');
+          }, delay);
+          delay += stepDelay;
+        }
+      });
+    }
+
+    // ===== Navigation =====
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(n) {
+      currentSlide = n;
+      updateSlide();
+      toggleTOC();
+    }
+
+    // ===== Lightbox =====
+    let lightboxImages = [];
+    let lightboxCurrentIndex = 0;
+
+    function openLightbox(img) {
+      event.stopPropagation();
+      // 获取当前幻灯片的所有图片
+      const currentSlide = document.querySelector('.slide.active');
+      const allImages = currentSlide ? currentSlide.querySelectorAll('.screenshot, img[onclick*="openLightbox"]') : [];
+      lightboxImages = Array.from(allImages);
+      lightboxCurrentIndex = lightboxImages.findIndex(i => i.src === img.src);
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      lightboxImg.src = img.src;
+      updateLightboxNav();
+      lightbox.classList.add('active');
+    }
+
+    function updateLightboxNav() {
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      const counter = document.getElementById('lightboxCounter');
+
+      if (lightboxImages.length > 1) {
+        prevBtn.style.display = 'flex';
+        nextBtn.style.display = 'flex';
+        counter.style.display = 'block';
+        counter.textContent = `${lightboxCurrentIndex + 1} / ${lightboxImages.length}`;
+      } else {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        counter.style.display = 'none';
+      }
+    }
+
+    function prevLightboxImage(event) {
+      event.stopPropagation();
+      if (lightboxImages.length > 0) {
+        lightboxCurrentIndex = (lightboxCurrentIndex - 1 + lightboxImages.length) % lightboxImages.length;
+        document.getElementById('lightboxImg').src = lightboxImages[lightboxCurrentIndex].src;
+        updateLightboxNav();
+      }
+    }
+
+    function nextLightboxImage(event) {
+      event.stopPropagation();
+      if (lightboxImages.length > 0) {
+        lightboxCurrentIndex = (lightboxCurrentIndex + 1) % lightboxImages.length;
+        document.getElementById('lightboxImg').src = lightboxImages[lightboxCurrentIndex].src;
+        updateLightboxNav();
+      }
+    }
+
+    function handleLightboxClick(event) {
+      if (event.target.id === 'lightbox') {
+        closeLightbox();
+      }
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      lightboxImages = [];
+      lightboxCurrentIndex = 0;
+    }
+
+    // ===== Photo Wall =====
+    function openPhotoWall(images, startIndex) {
+      photoWallImages = images;
+      currentPhotoIndex = startIndex;
+      const grid = document.getElementById('photoWallGrid');
+      grid.innerHTML = images.map((img, index) => `
+        <div class="photo-wall-item" onclick="showLightboxFromWall(${index})">
+          <img src="${img.src}" alt="Image ${index + 1}">
+        </div>
+      `).join('');
+      document.getElementById('photoWall').classList.add('active');
+    }
+
+    function closePhotoWall() {
+      document.getElementById('photoWall').classList.remove('active');
+    }
+
+    function showLightboxFromWall(index) {
+      currentPhotoIndex = index;
+      openLightbox(photoWallImages[index]);
+    }
+
+    // ===== Keyboard Events =====
+    document.addEventListener('keydown', (e) => {
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox.classList.contains('active') && lightboxImages.length > 1) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextLightboxImage(e);
+          return;
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevLightboxImage(e);
+          return;
+        }
+      }
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        closePhotoWall();
+      } else if (e.key === 't' || e.key === 'T') {
+        toggleTOC();
+      } else if (e.key === 'ArrowUp') {
+        if (document.getElementById('photoWall').classList.contains('active')) {
+          e.preventDefault();
+          currentPhotoIndex = Math.max(0, currentPhotoIndex - 1);
+          document.querySelectorAll('.photo-wall-item').forEach((item, i) => {
+            item.style.borderColor = i === currentPhotoIndex ? 'var(--accent-cyan)' : 'transparent';
+          });
+        }
+      } else if (e.key === 'ArrowDown') {
+        if (document.getElementById('photoWall').classList.contains('active')) {
+          e.preventDefault();
+          currentPhotoIndex = Math.min(photoWallImages.length - 1, currentPhotoIndex + 1);
+          document.querySelectorAll('.photo-wall-item').forEach((item, i) => {
+            item.style.borderColor = i === currentPhotoIndex ? 'var(--accent-cyan)' : 'transparent';
+          });
+        }
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      }
+    });
+
+    // ===== Touch Events for Swipe =====
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const lightbox = document.getElementById('lightbox');
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (lightbox.classList.contains('active') && lightboxImages.length > 1) {
+          if (diff > 0) {
+            nextLightboxImage({ stopPropagation: () => {} });
+          } else {
+            prevLightboxImage({ stopPropagation: () => {} });
+          }
+        } else {
+          if (diff > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+      }
+    }
+
+    // ===== Right-click Photo Wall =====
+    document.querySelectorAll('.screenshot').forEach(img => {
+      img.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        const allImages = Array.from(document.querySelectorAll('.screenshot'));
+        const index = allImages.indexOf(img);
+        openPhotoWall(allImages, index);
+      });
+    });
+
+    // ===== Initialize =====
+    init();
+  </script>
+</body>
+
+</html>
