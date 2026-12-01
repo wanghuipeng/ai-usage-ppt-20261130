@@ -1200,6 +1200,157 @@
       font-size: 1.2rem;
     }
 
+    /* 第 21 页：② 阶段的内部展开 */
+    .subflow {
+      margin: -0.9rem 0 1.1rem;
+    }
+
+    .subflow-label {
+      text-align: center;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      color: #78839A;
+      margin-bottom: 0.55rem;
+          margin-left: 4rem;
+    }
+
+    .stage-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-row .flow-arrow {
+      flex: 0 0 22px;
+      width: 22px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .flow-node,
+    .flow-gate {
+      box-sizing: border-box;
+      width: 112px;
+      text-align: center;
+      line-height: 1.3;
+      white-space: normal;
+    }
+
+    .flow-node {
+      background: #0F1319;
+      border: 1px solid #2A3140;
+      border-radius: 7px;
+      padding: 0.34rem 0.3rem;
+      font-size: 0.76rem;
+      color: #C9D2E0;
+    }
+
+    .flow-gate {
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 7px;
+      padding: 0.34rem 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .stage-row--tools {
+      align-items: flex-start;
+    }
+
+    .stage-tool {
+      box-sizing: border-box;
+      width: 112px;
+      position: relative;
+      padding: 0.26rem 0.2rem;
+      font-size: 0.6rem;
+      line-height: 1.4;
+      text-align: center;
+      color: #93A2BE;
+      background: #0F1319;
+      border: 1px solid #2A3140;
+      border-radius: 6px;
+    }
+
+    .stage-tool::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -1.1rem;
+      height: 1.1rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .stage-tool b {
+      display: block;
+      font-weight: 400;
+    }
+
+    .stage-tool--empty {
+      border: none;
+      background: none;
+      padding: 0;
+      height: 0;
+    }
+
+    .stage-tool--empty::before {
+      display: none;
+    }
+
+    .stage-gap {
+      width: 22px;
+    }
+
+    /* 第 21 页：矮屏（<900px 高）紧凑版 */
+    @media (max-height: 900px) {
+      .slide[data-slide="21"] .slide-content {
+        padding: 24px 0;
+      }
+
+      .slide[data-slide="21"] .slide-content h2 {
+        font-size: 1.75rem;
+        margin-bottom: 0.9rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .slide[data-slide="21"] .slide-content h3 {
+        font-size: 1.15rem;
+        margin: 0.7rem 0 0.5rem;
+      }
+
+      .slide[data-slide="21"] .flow-step {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.86rem;
+      }
+
+      .slide[data-slide="21"] .flow-node,
+      .slide[data-slide="21"] .flow-gate {
+        font-size: 0.74rem;
+        padding: 0.3rem 0.5rem;
+      }
+
+      .slide[data-slide="21"] .subflow-label {
+        font-size: 0.7rem;
+      }
+
+      .slide[data-slide="21"] .flow-steps {
+        margin: 0.7rem 0;
+      }
+
+      .slide[data-slide="21"] .slide-content > p {
+        font-size: 0.95rem;
+        margin-bottom: 0.4rem;
+      }
+    }
+
     /* ===== Process Diagram ===== */
     .process-diagram {
       background: var(--bg-card);
@@ -1903,7 +2054,49 @@
           <span class="flow-arrow">→</span>
           <span class="flow-step">③ 人再测一遍</span>
         </div>
-        <p>按需调用skill、mcp：<code>jira-task-delivery</code> 、<code>torna-api-extractor</code> 、 <code>playwright-verify</code> 、 <code>playwright</code> 、 <code>git-commit-conventions</code> 等</p>
+        <div class="subflow">
+          <div class="subflow-label">↓</div>
+          <div class="stage-block">
+            <div class="stage-row">
+              <span class="flow-node">P0 读单</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-gate">闸口：需求确认</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-node">P1 实现</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-gate">闸口：验证方式</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-node">P2 自检</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-gate">闸口：验证结论</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-node">P3 提交</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-gate">闸口：工单状态</span>
+              <span class="flow-arrow">→</span>
+              <span class="flow-node">P4 更新工单</span>
+            </div>
+            <div class="stage-row stage-row--tools">
+              <span class="stage-tool"><b>jira-task-delivery</b><b>atlassian</b></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool stage-tool--empty"></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool"><b>torna-api-extractor</b></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool stage-tool--empty"></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool"><b>playwright-verify</b><b>playwright</b></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool stage-tool--empty"></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool"><b>git-commit-conventions</b></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool stage-tool--empty"></span>
+              <span class="stage-gap"></span>
+              <span class="stage-tool"><b>jira-task-delivery</b></span>
+            </div>
+          </div>
+        </div>
       </div>
       
     </section>
@@ -1977,11 +2170,11 @@
         <div class="two-col">
           <div>
             <h4 style="margin-top:1rem;margin-bottom:20px">数据生产交付系统</h4>
-            <img src="images/replay-3.png" style="max-height:200px" alt="会话回放详情：2,033 事件、1.5MB、可 8x 播放" class="screenshot" onclick="openLightbox(this)">
+            <img src="images/replay-3.png" style="max-height:min(340px, 38vh)" alt="会话回放详情：2,033 事件、1.5MB、可 8x 播放" class="screenshot" onclick="openLightbox(this)">
           </div>
           <div>
             <h4 style="margin-top:1rem;margin-bottom:20px">会员中心系统</h4>
-            <img src="images/replay-4.png" style="max-height:200px" alt="会话回放详情：生物信息分析填单页 418KB 操作序列" class="screenshot" onclick="openLightbox(this)">
+            <img src="images/replay-4.png" style="max-height:min(340px, 38vh)" alt="会话回放详情：生物信息分析填单页 418KB 操作序列" class="screenshot" onclick="openLightbox(this)">
           </div>
         </div>
          <div class="card">
