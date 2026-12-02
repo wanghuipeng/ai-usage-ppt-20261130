@@ -1562,13 +1562,13 @@
           </div>
           <div class="overview-card">
             <h3>三、技术工具运用心得</h3>
-            <p>开发DSH插件 2 个、提示词工程 9 条约束、Harness 工程、多模型开发</p>
+            <p>自建插件 2 个、提示词工程 9 条约束、Harness 工程、多模型开发</p>
           </div>
           <div class="overview-card" style="grid-column:span 3">
             <h3>四、实战提效情况</h3>
-            <p style="margin-bottom:.45rem">复用：6个可复用的 Skill</p>
+            <p style="margin-bottom:.45rem">复用：6 个 Skill（3 个团队已共享 / 2 个待共享 / 1 个仅本项目）</p>
             <p style="margin-bottom:.45rem">提效：1 套工作流，AI 交付链路 6 步精简至 3 步</p>
-            <p>优化：1 个录制回放平台，问题复现从“难”到“准”、全程可追溯</p>
+            <p>优化：1 个录制回放平台，问题复现从「难」到「准」，全程可追溯</p>
           </div>
         </div>
       </div>
@@ -1603,12 +1603,12 @@
             <h3>用量数据</h3>
             <div class="overview-grid" style="width:100%; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
               <div class="overview-card">
-                <h3>69.8亿</h3>
-                <p>Token 总量<br>输入 2.5亿 / 输出 0.3亿 / 缓存读 67亿</p>
+                <h3>69.8 亿</h3>
+                <p>Token 总量<br>输入 2.5 亿 / 输出 0.3 亿 / 缓存读 67 亿</p>
               </div>
               <div class="overview-card">
                 <h3>96.4%</h3>
-                <p>缓存命中率<br>成本结构的主变量</p>
+                <p>缓存命中率<br>成本由未命中输入决定</p>
               </div>
               <div class="overview-card">
                 <h3>321</h3>
@@ -1617,14 +1617,6 @@
               <div class="overview-card">
                 <h3>1,045</h3>
                 <p>有效提问<br>已剔除系统注入、中断、纯图片</p>
-              </div>
-              <div class="overview-card">
-                <h3>797 次</h3>
-                <p>代码提交<br>14 个仓库有提交</p>
-              </div>
-              <div class="overview-card">
-                <h3>+73,588 / −22,746</h3>
-                <p>代码变更行数<br>净增约 5.1 万行</p>
               </div>
             </div>
           </div>
@@ -1672,7 +1664,7 @@
               <span class="flow-arrow">→</span>
               <span class="flow-step">提 MR</span>
             </div>
-            <p>AI 承担的部分：读单、定位文件、批量改写、生成自检脚本。</p>
+            <p>AI 承担：读单、定位文件、批量改写、生成自检脚本</p>
             
           </div>
           <div>
@@ -1692,7 +1684,7 @@
           
         </div>
         <div class="highlight-box">
-              <p>22.3% 的提问集中在业务联调，但改动量占比更高——两个重业务系统吃掉了大部分代码增删。</p>
+              <p>22.3% 的提问带来更高的代码改动占比：两个重业务系统贡献了 69.3% 的提交量</p>
             </div>
       </div>
     </section>
@@ -1701,7 +1693,7 @@
     <section class="slide" data-slide="6" data-title="工程化与分支治理">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>2.2. 工程化化治理（453 条 · 43.3%）</h2>
+        <h2>2.2. 工程化治理（453 条 · 43.3%）</h2>
         <div class="two-col">
           <div class="card">
             <h3>Git 分支工程化</h3>
@@ -1711,11 +1703,11 @@
           <div class="card">
             <h3>工具的工程化</h3>
             <p><strong>225 条</strong></p>
-            <p>DSH基建：工具的迁移，插件、自动化脚本的开发，Skill、工作流、插件的打磨</p>
+            <p>DSH 基建：工具迁移、插件与自动化脚本开发、Skill 与工作流打磨</p>
           </div>
         </div>
         <div class="highlight-box orange">
-          <p>核心发现：近一半对话花在「让工程跑起来」，而不是写业务代码。瓶颈不在编码速度，在分支合并、环境配置、审计闭环这些协作摩擦上。</p>
+          <p>核心发现：近一半对话花在「让工程跑起来」，而不是写业务代码。瓶颈不在编码速度，而在分支合并、环境配置、审计闭环这些协作摩擦上。</p>
         </div>
       </div>
     </section>
@@ -1778,7 +1770,7 @@
         <div class="plugin-grid">
           <div class="card">
             <h3>插件增强：DSH-better-sidebar</h3>
-            <p>增加全局搜索、编辑等功能，让智能体更好用，承担 AI IDE 的能力。</p>
+            <p>补上全局搜索、文件编辑等 IDE 常用能力，让智能体更接近 IDE 的操作体验</p>
           </div>
           <div class="card">
             <h3>释放内置插件：自动化任务模块</h3>
@@ -1790,7 +1782,7 @@
           </div>
           <div class="card">
             <h3>自建插件：Skill &amp; MCP 调用记录</h3>
-            <p>记录当前会话中使用到哪些 Skill、MCP。</p>
+            <p>记录当前会话调用了哪些 Skill 与 MCP。</p>
           </div>
         </div>
       </div>
@@ -1805,7 +1797,7 @@
           <div>
             <h3>自动化巡检</h3>
             <ul>
-              <li>可按任意级（月、天、时等等）频率跑固定巡检</li>
+              <li>可按任意周期（月 / 天 / 小时）运行固定巡检任务</li>
               <li>示例：Jira 待办巡检，每 1 小时扫一次我名下的待办与状态变化</li>
             </ul>
           </div>
@@ -1835,7 +1827,7 @@
             <h3>记录每一次调用</h3>
             <ul>
               <li>哪个 Skill、MCP 被调用，哪些是内置的、哪些是自建的，全部留痕</li>
-              <li>调用频次作为判断依据，高频的重复 Skill、MCP 是否值得固化成工作流</li>
+              <li>以调用频次为判断依据：高频重复的 Skill / MCP，是否值得固化成工作流</li>
             </ul>
           </div>
           
@@ -1858,7 +1850,7 @@
             </figure>
           </div>
         <div class="highlight-box">
-          <p>状态源是全局的：不管当前在哪个工作空间的哪个会话，挂件显示的是「全局是否还有活着的任务」。</p>
+          <p>状态源是全局的：不管当前在哪个工作空间的哪个会话，挂件显示的是「全局是否仍有任务在运行」。</p>
       </div>
     </section>
 
@@ -1893,7 +1885,7 @@
         </div>
         <div class="two-col" style="margin-top:1.1rem">
           <div>
-            <p style="color:var(--text-secondary);font-size:.85rem">来源：<code>andrej-karpathy-skills</code>——专治 LLM 编码「想当然、写复杂、乱改动、没法验证」。</p>
+            <p style="color:var(--text-secondary);font-size:.85rem">来源：<code>andrej-karpathy-skills</code> 开源仓库 —— 专治 LLM 编码「想当然、写复杂、乱改动、没法验证」。</p>
           </div>
           <div>
             <p style="color:var(--text-secondary);font-size:.85rem">来源：李开复的 Claude 全局提示词，核心只有一句——逼 AI 说实话、摆证据、不奉承。</p>
@@ -1915,15 +1907,15 @@
         <div class="two-col">
           <div>
             <h3>选择策略</h3>
-            <p>智能体优先选「同厂 Harness + 自家模型」的组合，性价比最高、最稳。</p>
+            <p>优先选「同厂 Harness + 同厂模型」（DSH + DeepSeek），性价比最高、踩坑最少</p>
             
           </div>
           <div>
             <div >
               <h3>落到数据上</h3>
               <ul>
-                <li>缓存命中率 <strong>96.4%</strong>，Token 输入 2.5亿 / 输出 0.3亿 / 缓存读 67亿</li>
-                <li>321 个会话里 DSH 占 49 个，却承担 65.1% 的 Token 用量</li>
+                <li>缓存命中率 <strong>96.4%</strong>，Token 输入 2.5 亿 / 输出 0.3 亿 / 缓存读 67 亿</li>
+                <li>15.3% 的会话（DSH 49 / 321）承担了 65.1% 的 Token 用量</li>
               </ul>
             </div>
           </div>
@@ -1989,32 +1981,32 @@
           <div class="card">
             <h3>ai-usage-summary<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-10-13</span></h3>
             <p>汇总 AI 工具用量，按团队模板产出使用情况报告。</p>
-            <p><span class="tag tag-green">已分享</span></p>
+            <p><span class="tag tag-green">团队已共享</span></p>
           </div>
           <div class="card">
             <h3>jira-task-count<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-03</span></h3>
             <p>查看 Jira 上绑在自己身上的所有任务与状态。</p>
-            <p><span class="tag tag-green">已分享</span></p>
+            <p><span class="tag tag-green">团队已共享</span></p>
           </div>
           <div class="card">
             <h3>hindsight-seed-repos<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-04</span></h3>
-            <p>把本地 git 仓库历史与知识页灌进 Hindsight per-repo bank。</p>
-            <p><span class="tag tag-green">已分享</span></p>
+            <p>把本地 git 仓库历史与知识页灌入 Hindsight，按仓库分库存储</p>
+            <p><span class="tag tag-green">团队已共享</span></p>
           </div>
           <div class="card">
             <h3>playwright-verify<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-09-22</span></h3>
-            <p>基于 Playwright 的实证式功能验证：录屏、造数据、快照、报告。</p>
-            <p><span class="tag tag-purple">可共享</span></p>
+            <p>基于 Playwright 的实跑验证：录屏、造数据、关键帧快照、验证报告。</p>
+            <p><span class="tag tag-purple">待共享</span></p>
           </div>
           <div class="card">
             <h3>jira-to-deploy<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-15</span></h3>
-            <p>按Jira 工单交付的标准流程：读单 → 契约 → 实现 → 自检 → 提交。</p>
-            <p><span class="tag tag-purple">可共享</span></p>
+            <p>按 Jira 工单交付的标准流程：读单 → 契约 → 实现 → 自检 → 提交。</p>
+            <p><span class="tag tag-purple">待共享</span></p>
           </div>
         <div class="card">
             <h3>dsh-archive-cleanup<span class="tag tag-cyan" style="margin-left:.45rem;vertical-align:middle;font-size:.72rem">2026-11-25</span></h3>
             <p>清理 DSH 已归档会话的磁盘占用。</p>
-            <p><span class="tag tag-orange">项目专用</span></p>
+            <p><span class="tag tag-orange">仅本项目</span></p>
           </div>
         </div>
       </div>
@@ -2043,7 +2035,7 @@
     <section class="slide" data-slide="19" data-title="jira-to-deploy 工作流">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>4.1.2. jira-to-deploy skill：简化AI Coding交付链路</h2>
+        <h2>4.1.2. jira-to-deploy skill：简化 AI Coding 交付链路</h2>
         <h3>以前 · 6 步 · 任务链</h3>
         <div class="flow-steps">
           <span class="flow-step">① 人工理解需求（深）</span>
@@ -2121,7 +2113,7 @@
     <section class="slide" data-slide="20" data-title="交付闸口：4 次人工确认">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>4.1.3. 4个交付闸口：减少来回对话</h2>
+        <h2>4.1.3. 4 个交付闸口：减少来回对话</h2>
         <p>Coding 前 1 问、交付前 2 问、交付后 1 问 —— 其余环节全部自动推进，人只在闸口上做判断。</p>
         <div class="gate-board">
           <figure>
@@ -2157,17 +2149,17 @@
             <h3>4.2.1. 解决的痛点</h3>
             <ul>
               <li>用户报错，前端在本机复现不出来</li>
-              <li>即便给了截图，用户也常常表述不清，无法清晰获取用户操作链路</li>
+              <li>即便给了截图，用户也常常说不清操作链路</li>
               <li>页面的交互、功能复杂，口述难以复现操作序列</li>
             </ul>
            
           
           </div>
           <div>
-            <h3>4.2.2. 3个成本</h3>
+            <h3>4.2.2. 三类成本</h3>
             <ul>
               <li><strong>沟通成本</strong>：省掉研发与用户来回确认</li>
-              <li><strong>开发成本</strong>：总工时一天（技术调研 + 3 个版本迭代 + 部署）</li>
+              <li><strong>建设投入</strong>：总工时 1 人天（技术调研 + 3 个版本迭代 + 部署）</li>
               <li><strong>排错成本</strong>：按回放视频来定位用户类型、使用平台，基本无需用户提供账号或工单信息</li>
             </ul>
            
@@ -2185,7 +2177,7 @@
         <h3>4.2.3. 用户操作逐帧可查</h3>
          <div>
                  <h4 style="margin:0 0 .5rem">录制回放平台</h4>
-                 <img src="images/replay-5.png" style="max-height:min(200px,24vh)" alt="回放平台管理台会话列表：9,909 个会话、5,339,668 事件、3,758.6 MB" class="screenshot" onclick="openLightbox(this)">
+                 <img src="images/replay-5.png" style="max-height:min(200px,24vh)" alt="回放平台管理台：抓取分析方案 ID 与用户 ID；9,909 个会话、5,339,668 事件、3,758.6 MB" class="screenshot" onclick="openLightbox(this)">
                </div>
         <div class="two-col">
           
