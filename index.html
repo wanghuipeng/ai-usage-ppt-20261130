@@ -34,6 +34,9 @@
       --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
       --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.4);
       --border-color: #30363D;
+      /* 第 19 页流程槽位：上行节点与下行工具共用，改一处两行同步对齐 */
+      --stage-slot: 120px;
+      --stage-gap: 14px;
     }
 
     * {
@@ -1228,8 +1231,8 @@
     }
 
     .stage-row .flow-arrow {
-      flex: 0 0 22px;
-      width: 22px;
+      flex: 0 1 var(--stage-gap);
+      width: var(--stage-gap);
       text-align: center;
       font-size: 0.95rem;
     }
@@ -1237,9 +1240,10 @@
     .flow-node,
     .flow-gate {
       box-sizing: border-box;
-      width: 112px;
+      flex: 0 1 var(--stage-slot);
+      width: var(--stage-slot);
       text-align: center;
-      line-height: 1.3;
+      line-height: 1.2;
       white-space: normal;
     }
 
@@ -1264,19 +1268,20 @@
 
     .stage-row--tools {
       align-items: flex-start;
+      margin-top: 12px;
     }
 
     .stage-tool {
       box-sizing: border-box;
-      width: 112px;
+      flex: 0 1 var(--stage-slot);
+      width: var(--stage-slot);
       position: relative;
-      padding: 0.26rem 0.2rem;
-      font-size: 0.6rem;
+      padding: 0.26rem 0.15rem;
+      font-size: 0.54rem;
       line-height: 1.4;
       text-align: center;
       color: #93A2BE;
       background: #0F1319;
-      border: 1px solid #2A3140;
       border-radius: 6px;
     }
 
@@ -1292,6 +1297,7 @@
     .stage-tool b {
       display: block;
       font-weight: 400;
+      white-space: nowrap;
     }
 
     .stage-tool--empty {
@@ -1306,46 +1312,98 @@
     }
 
     .stage-gap {
-      width: 22px;
+      flex: 0 1 var(--stage-gap);
+      width: var(--stage-gap);
+    }
+
+    /* 工具类别区分：skill / mcp */
+    .stage-tool b.tool-skill,
+    .stage-tool b.tool-mcp {
+      display: inline-block;
+      margin: 0.08rem 0;
+      line-height: 1.5;
+      font-size:13px;
+    }
+
+    .stage-tool b.tool-skill {
+      color: green;
+    }
+
+    .stage-tool b.tool-mcp {
+      color: orange;
+    }
+
+    .tool-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 1.4rem;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: #93A2BE;
+    }
+
+    .tool-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tool-legend i {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+
+    .tool-legend .lg-skill i {
+      background: green;
+    border: green;
+    }
+
+    .tool-legend .lg-mcp i {
+      background: orange;
+    border: orange;
     }
 
     /* 第 21 页：矮屏（<900px 高）紧凑版 */
     @media (max-height: 900px) {
-      .slide[data-slide="21"] .slide-content {
+      .slide[data-slide="19"] .slide-content {
         padding: 24px 0;
       }
 
-      .slide[data-slide="21"] .slide-content h2 {
+      .slide[data-slide="19"] .slide-content h2 {
         font-size: 1.75rem;
         margin-bottom: 0.9rem;
         padding-bottom: 0.5rem;
       }
 
-      .slide[data-slide="21"] .slide-content h3 {
+      .slide[data-slide="19"] .slide-content h3 {
         font-size: 1.15rem;
         margin: 0.7rem 0 0.5rem;
       }
 
-      .slide[data-slide="21"] .flow-step {
+      .slide[data-slide="19"] .flow-step {
         padding: 0.5rem 0.85rem;
         font-size: 0.86rem;
       }
 
-      .slide[data-slide="21"] .flow-node,
-      .slide[data-slide="21"] .flow-gate {
+      .slide[data-slide="19"] .flow-node,
+      .slide[data-slide="19"] .flow-gate {
         font-size: 0.74rem;
         padding: 0.3rem 0.5rem;
       }
 
-      .slide[data-slide="21"] .subflow-label {
+      .slide[data-slide="19"] .subflow-label {
         font-size: 0.7rem;
       }
 
-      .slide[data-slide="21"] .flow-steps {
+      .slide[data-slide="19"] .flow-steps {
         margin: 0.7rem 0;
       }
 
-      .slide[data-slide="21"] .slide-content > p {
+      .slide[data-slide="19"] .slide-content > p {
         font-size: 0.95rem;
         margin-bottom: 0.4rem;
       }
@@ -1483,7 +1541,7 @@
     <section class="slide slide-cover active" data-slide="1" data-title="封面">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h1>近两个月 AI 使用情况</h1>
+        <h1>近两个月 AI 使用情况汇报</h1>
         <div class="tech-badge" style="margin-top: 30px;">汇报人 · 王会鹏</div>
       </div>
     </section>
@@ -1495,7 +1553,7 @@
         <h2>内容概览</h2>
         <div class="overview-grid">
           <div class="overview-card">
-            <h3>一、AI 使用情况</h3>
+            <h3>一、基本情况</h3>
             <p>主力 Agent 与模型、60 天用量数据概况</p>
           </div>
           <div class="overview-card">
@@ -1506,7 +1564,7 @@
             <h3>三、技术工具运用心得</h3>
             <p>开发DSH插件 2 个、提示词工程 9 条约束、Harness 工程、多模型开发</p>
           </div>
-          <div class="overview-card" style="grid-column:span 2">
+          <div class="overview-card" style="grid-column:span 3">
             <h3>四、实战提效情况</h3>
             <p style="margin-bottom:.45rem">可复用 Skill：沉淀 6 个，其中 5 个已具备团队共享条件</p>
             <p style="margin-bottom:.45rem">工作流提效：jira-to-deploy 交付链路从 6 步压到 3 步</p>
@@ -1519,12 +1577,12 @@
     <!-- Slide 3: AI 使用情况 · 主力配置 -->
 
     <!-- Slide 4: 用量数据看板 -->
-    <section class="slide" data-slide="3" data-title="AI 使用情况 · 主力配置">
+    <section class="slide" data-slide="3" data-title="AI 使用情况 · 主力配置与用量数据">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
           <div class="section-icon">🤖</div>
-          <h2>1. AI 使用情况</h2>
+          <h2>1. 基本情况</h2>
         </div>
         <div class="two-col">
           <div>
@@ -1533,7 +1591,7 @@
               <li>主力 Agent：<strong>Deepseek Harness</strong></li>
               <li>主力模型：<strong>Deepseek-V4.1-Flash</strong> · <strong>MiniMax-V3.1-Flash</strong></li>
               <li>主要项目：蛋白生产系统、会员中心系统、招标管理系统、网盘系统…</li>
-            
+
             </ul>
             <div class="tag-container">
               <span class="tag tag-cyan">Deepseek Harness</span>
@@ -1542,13 +1600,32 @@
             </div>
           </div>
           <div>
-            <div class="card">
-              <h3>统计窗口</h3>
-              <ul>
-                <li>60 自然日 / 40 工作日 / 40 活跃天（37 天落在工作日）</li>
-                <li>窗口 2026-09-28 ~ 2026-11-26（含末日）</li>
-                <li>数据起点 <strong>2026-10-08</strong></li>
-              </ul>
+            <h3>用量数据</h3>
+            <div class="overview-grid" style="width:100%; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+              <div class="overview-card">
+                <h3>69.8亿</h3>
+                <p>Token 总量<br>输入 2.5亿 / 输出 0.3亿 / 缓存读 67亿</p>
+              </div>
+              <div class="overview-card">
+                <h3>96.4%</h3>
+                <p>缓存命中率<br>成本结构的主变量</p>
+              </div>
+              <div class="overview-card">
+                <h3>321</h3>
+                <p>AI 工作会话<br>Claude Code 189 + DSH 49 + WorkBuddy 83</p>
+              </div>
+              <div class="overview-card">
+                <h3>1,045</h3>
+                <p>有效提问<br>已剔除系统注入、中断、纯图片</p>
+              </div>
+              <div class="overview-card">
+                <h3>797 次</h3>
+                <p>代码提交<br>扫描 52 个仓库，14 个有提交</p>
+              </div>
+              <div class="overview-card">
+                <h3>+73,588 / −22,746</h3>
+                <p>代码变更行数<br>净增约 5.1 万行</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1556,64 +1633,8 @@
     </section>
 
 
-    <!-- Slide 5: 用量报表 · 原始截图 -->
-    <section class="slide" data-slide="4" data-title="用量看板">
-      <div class="grid-bg"></div>
-      <div class="slide-content">
-        <h2>用量看板</h2>
-        <div class="three-col">
-          <div class="card">
-            <h3>Token 用量趋势</h3>
-            <img src="images/usage-1.png" alt="总 Token 用量趋势" class="screenshot screenshot-small" onclick="openLightbox(this)">
-          </div>
-          <div class="card">
-            <h3>工具与模型用量</h3>
-            <img src="images/usage-2.png" alt="按平台比较总 Token" class="screenshot screenshot-small" onclick="openLightbox(this)">
-          </div>
-          <div class="card">
-            <h3>项目分布</h3>
-            <img src="images/usage-3.png" alt="按项目比较总 Token" class="screenshot screenshot-small" onclick="openLightbox(this)">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide" data-slide="5" data-title="用量数据看板">
-      <div class="grid-bg"></div>
-      <div class="slide-content">
-        <h2>用量数据</h2>
-        <div class="overview-grid">
-          <div class="overview-card">
-            <h3>6,986.4M</h3>
-            <p>Token 总量<br>输入 250.5M / 输出 27.3M / 缓存读 6,705.6M</p>
-          </div>
-          <div class="overview-card">
-            <h3>96.4%</h3>
-            <p>缓存命中率<br>成本结构的主变量</p>
-          </div>
-          <div class="overview-card">
-            <h3>321</h3>
-            <p>AI 工作会话<br>Claude Code 189 + DSH 49 + WorkBuddy 83</p>
-          </div>
-          <div class="overview-card">
-            <h3>1,045</h3>
-            <p>有效提问<br>已剔除系统注入、中断、纯图片</p>
-          </div>
-          <div class="overview-card">
-            <h3>797 次</h3>
-            <p>代码提交<br>扫描 52 个仓库，14 个有提交</p>
-          </div>
-          <div class="overview-card">
-            <h3>+73,588 / −22,746</h3>
-            <p>代码变更行数<br>净增约 5.1 万行</p>
-          </div>
-          
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 5: 主要工作场景 · 总览 -->
-    <section class="slide" data-slide="6" data-title="主要工作场景 · 总览">
+    <!-- Slide 4: 主要工作场景 · 总览 -->
+    <section class="slide" data-slide="4" data-title="主要工作场景 · 总览">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
@@ -1635,7 +1656,7 @@
     </section>
 
     <!-- Slide 6: 2.1 业务功能与接口联调 -->
-    <section class="slide" data-slide="7" data-title="业务功能与接口联调">
+    <section class="slide" data-slide="5" data-title="业务功能与接口联调">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <h2>2.1. 业务功能与接口联调（233 条 · 22.3%）</h2>
@@ -1652,9 +1673,7 @@
               <span class="flow-step">提 MR</span>
             </div>
             <p>AI 承担的部分：读单、定位文件、批量改写、生成自检脚本。</p>
-            <div class="highlight-box">
-              <p>22.3% 的提问集中在业务联调，但改动量占比更高——两个重业务系统吃掉了大部分代码增删。</p>
-            </div>
+            
           </div>
           <div>
             <div class="card">
@@ -1670,12 +1689,16 @@
               <p>两个系统贡献了 552 次提交，占全部 797 次提交的 69.3%。</p>
             </div>
           </div>
+          
         </div>
+        <div class="highlight-box">
+              <p>22.3% 的提问集中在业务联调，但改动量占比更高——两个重业务系统吃掉了大部分代码增删。</p>
+            </div>
       </div>
     </section>
 
     <!-- Slide 7: 2.2 工程化与分支治理 -->
-    <section class="slide" data-slide="8" data-title="工程化与分支治理">
+    <section class="slide" data-slide="6" data-title="工程化与分支治理">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <h2>2.2. 工程化与分支治理（453 条 · 43.3%）</h2>
@@ -1698,7 +1721,7 @@
     </section>
 
     <!-- Slide 8: 2.3 存量缺陷修复与 UI 优化 -->
-    <section class="slide" data-slide="9" data-title="存量缺陷修复与 UI 优化">
+    <section class="slide" data-slide="7" data-title="存量缺陷修复与 UI 优化">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <h2>2.3. 存量缺陷修复与 UI 优化（163 条 · 15.6%）</h2>
@@ -1726,29 +1749,26 @@
     </section>
 
     <!-- Slide 10: 3. 技术工具运用心得 · 总览 -->
-    <section class="slide" data-slide="10" data-title="技术工具运用心得 · 总览">
+    <section class="slide" data-slide="8" data-title="技术工具运用心得 · 总览">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
           <div class="section-icon">🔧</div>
           <h2>3. 技术工具运用心得</h2>
         </div>
-        <div class="three-col">
+        <div class="two-col">
           <div class="card">
-            <h3>自建插件与工具链</h3>
+            <h3>插件使用心得：插件增强 · 自建插件</h3>
           </div>
           <div class="card">
-            <h3>提示词工程 · 两组约束</h3>
-          </div>
-          <div class="card">
-            <h3>Harness 工程与多模型</h3>
+            <h3>智能体使用心得：提示词工程 · Harness 工程 · 多模型</h3>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Slide 9: 3.1 自建插件 -->
-    <section class="slide" data-slide="11" data-title="技术工具运用：插件">
+    <section class="slide" data-slide="9" data-title="技术工具运用：插件">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
@@ -1769,7 +1789,7 @@
             <p>跨工作空间全局会话忙碌状态指示器——「AI 还在不在干活」的屏幕挂件。</p>
           </div>
           <div class="card">
-            <h3>自建插件：技能 &amp; MCP 调用记录</h3>
+            <h3>自建插件：Skill &amp; MCP 调用记录</h3>
             <p>记录当前会话中使用到哪些 Skill、MCP。</p>
           </div>
         </div>
@@ -1777,10 +1797,10 @@
     </section>
 
     <!-- Slide 11: 3.1.1 技能与 MCP 调用记录 -->
-    <section class="slide" data-slide="12" data-title="自动化任务模块">
+    <section class="slide" data-slide="10" data-title="自动化任务模块">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>3.1.1 自动化任务模块</h2>
+        <h2>3.1.1 自动化任务</h2>
         <div class="two-col">
           <div>
             <h3>自动化巡检</h3>
@@ -1789,20 +1809,24 @@
               <li>示例：Jira 待办巡检，每 1 小时扫一次我名下的待办与状态变化</li>
             </ul>
           </div>
-          <div>
-            <div class="card">
+          
+        </div>
+        <div>
+            <div class="two-col">
                 <div class="screenshot-container">
-                <img src="images/auto-task-3.png" alt="Jira 待办巡检规则与 1 小时重复间隔" class="screenshot screenshot-small" onclick="openLightbox(this)">
-                   <img src="images/jira-toast.png" alt="Jira 待办提醒浮窗：按状态分组统计与单号清单" class="screenshot" onclick="openLightbox(this)">
+                <img style="height:300px" src="images/auto-task-3.png" alt="Jira 待办巡检规则与 1 小时重复间隔" class="screenshot" onclick="openLightbox(this)">
+                 
+              </div>
+               <div class="screenshot-container">
+                   <img style="height:300px" src="images/jira-toast.png" alt="Jira 待办提醒浮窗：按状态分组统计与单号清单" class="screenshot" onclick="openLightbox(this)">
               </div>
             </div>
           </div>
-        </div>
       </div>
     </section>
 
     <!-- Slide 11: 3.1.2 自动化任务模块 -->
-    <section class="slide" data-slide="13" data-title="技能与 MCP 调用记录">
+    <section class="slide" data-slide="11" data-title="技能与 MCP 调用记录">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <h2>3.1.2 Skill &amp; MCP 调用记录</h2>
@@ -1814,22 +1838,21 @@
               <li>调用频次作为判断依据，高频的重复 Skill、MCP 是否值得固化成工作流</li>
             </ul>
           </div>
-          <div>
-            <div class="card">
-              <img src="images/skill-mcp.png" style="max-height:300px" alt="技能与 MCP 调用记录：技能 3 个（git-commit-conventions / using-superpowers / systematic-debugging）、MCP 1 个（playwright）" class="screenshot" onclick="openLightbox(this)">
-            </div>
-          </div>
+          
         </div>
+        <div>
+              <img src="images/skill-mcp.png" style="max-height:600px;margin-top:40px" alt="技能与 MCP 调用记录：技能 3 个（git-commit-conventions / using-superpowers / systematic-debugging）、MCP 1 个（playwright）" class="screenshot" onclick="openLightbox(this)">
+          </div>
       </div>
     </section>
 
         <!-- Slide 12: 3.1.4 桌面宠物插件 -->
-    <section class="slide" data-slide="14" data-title="桌面宠物插件">
+    <section class="slide" data-slide="12" data-title="桌面宠物插件">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <h2>3.1.3. 桌面宠物插件</h2>
         <p>跨工作空间全局会话忙碌状态指示器——回答一个每天都有人问的问题：「AI 还在不在干活？」</p>
-          <div>
+          <div style="margin-bottom:40px;margin-top:40px">
             <figure class="pet-anim">
               <img src="images/panda-pet.gif" alt="桌面宠物挂件循环动画（109 帧）" class="screenshot" onclick="openLightbox(this)">
             </figure>
@@ -1840,12 +1863,12 @@
     </section>
 
     <!-- Slide 13: 3.2 提示词工程 · 两组约束 -->
-    <section class="slide" data-slide="15" data-title="提示词工程 · 两组约束">
+    <section class="slide" data-slide="13" data-title="提示词工程 · 两组约束">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
           <div class="section-icon">✍️</div>
-          <h2>3.2. 智能体使用心得：提示词工程</h2>
+          <h2>3.2. 智能体使用心得1：提示词工程</h2>
         </div>
         <div class="two-col" style="align-items:stretch">
           <div class="card">
@@ -1885,68 +1908,57 @@
     <!-- Slide 14: 3.2 效果 -->
 
     <!-- Slide 15: 3.3 Harness 工程 -->
-    <section class="slide" data-slide="16" data-title="Harness 使用心得">
+    <section class="slide" data-slide="14" data-title="Harness 使用心得">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>3.3. Harness 使用心得：为什么优先同厂组合</h2>
+        <h2>3.3. 智能体使用心得2：Harness 工程</h2>
         <div class="two-col">
           <div>
             <h3>选择策略</h3>
             <p>智能体优先选「同厂 Harness + 自家模型」的组合，性价比最高、最稳。</p>
-            <div class="highlight-box green">
-              <p>缓存机制、Agent Loop、记忆全部对齐，更容易拿到高命中率、少踩坑，Agent 闭环表现更好。</p>
-            </div>
+            
           </div>
           <div>
-            <div class="card">
+            <div >
               <h3>落到数据上</h3>
               <ul>
-                <li>缓存命中率 <strong>96.4%</strong>，成本结构的最主要变量</li>
+                <li>缓存命中率 <strong>96.4%</strong>，Token 输入 2.5亿 / 输出 0.3亿 / 缓存读 67亿</li>
                 <li>321 个会话里 DSH 占 49 个，却承担 65.1% 的 Token 用量</li>
               </ul>
             </div>
           </div>
         </div>
+        <div class="highlight-box green">
+              <p>缓存机制、Agent Loop、记忆全部对齐，更容易拿到高命中率、少踩坑，Agent 闭环表现更好。</p>
+            </div>
       </div>
     </section>
 
     <!-- Slide 18: 3.4 多模型开发模式 -->
-    <section class="slide" data-slide="17" data-title="模型使用心得：多模型、多模态开发模式">
+    <section class="slide" data-slide="15" data-title="模型使用心得：多模型、多模态开发模式">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>3.4. 模型使用心得：多模型、多模态开发模式</h2>
-        <div class="two-col">
-          <div>
-            <div class="card" style="margin-top:.8rem">
+        <h2>3.4. 智能体使用心得3：多工作区、多模型开发模式</h2>
+        <div style="width:100%">
+          <div  style="margin-top:.8rem">
               <h3>按模型优势分工</h3>
-              <p>在同一智能体中，按模型各自的优势并行处理不同任务，而不是所有活都压给一个模型。</p>
-            </div>
-            <div class="card" style="margin-top:1rem">
-              <h3>模型能力变强</h3>
-              <p>只要把边界条件在开头一次性交代清楚后，大概率能够实现：一个需求一次讲明白、一次生成——返工次数明显下降。</p>
-            </div>
-            <div class="card" style="margin-top:.8rem">
-              <h3>视觉模型多用</h3>
-              <p>「看图说话」比文字描述快，准。</p>
-            </div>
+              <p style="white-space:nowrap">在同一智能体中，按模型各自的优势并行处理不同任务，而不是所有活都压给一个模型。</p>
           </div>
-          <div>
-            <div class="card">
-              <div class="screenshot-container" style="flex-direction:column;gap:.7rem">
-                <img src="images/multimodel.png" alt="切到 DeepSeek-V4.1-Flash" class="screenshot" style="max-height:230px" onclick="openLightbox(this)">
-                <img src="images/misc-2.png" alt="切到 MiniMax-M3.1-Flash" class="screenshot" style="max-height:230px" onclick="openLightbox(this)">
-                <div style="width:100%;margin-top:.3rem">
-                  <img src="images/erp-abnormal-status.png" alt="ERP 蛋白生产：新增异常状态筛选与运营反馈" class="screenshot" style="max-height:240px" onclick="openLightbox(this)">
-                </div>
+        </div>
+        <div  style="width:100%">
+            <div >
+              <div class="screenshot-container" style="flex-wrap:nowrap; gap:.7rem; align-items:flex-start">
+                <img src="images/multimodel.png" alt="切到 DeepSeek-V4.1-Flash" class="screenshot" style="max-height:330px; max-width:calc(50% - .35rem)" onclick="openLightbox(this)">
+                <img src="images/misc-2.png" alt="切到 MiniMax-M3.1-Flash" class="screenshot" style="max-height:330px; max-width:calc(50% - .35rem)" onclick="openLightbox(this)">
+
               </div>
             </div>
           </div>
-        </div>
       </div>
     </section>
 
     <!-- Slide 18: 4. 实战提效情况 · 总览 -->
-    <section class="slide" data-slide="18" data-title="实战提效情况 · 总览">
+    <section class="slide" data-slide="16" data-title="实战提效情况 · 总览">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
@@ -1965,7 +1977,7 @@
     </section>
 
     <!-- Slide 16: 4.1 沉淀 Skill -->
-    <section class="slide" data-slide="19" data-title="沉淀可复用 Skill">
+    <section class="slide" data-slide="17" data-title="沉淀可复用 Skill">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
@@ -2008,10 +2020,10 @@
       </div>
     </section>
 
-     <section class="slide" data-slide="20" data-title="自检产物与交付闸口">
+     <section class="slide" data-slide="18" data-title="自检产物与交付闸口">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>4.1.1. playwright-verify：实证式功能验证</h2>
+        <h2>4.1.1. playwright-verify skill：自动化测试 + 结果验证</h2>
      
           
           <div>
@@ -2028,10 +2040,10 @@
     </section>
     
     <!-- Slide 17: 4.1.2 jira-to-deploy 工作流 -->
-    <section class="slide" data-slide="21" data-title="jira-to-deploy 工作流">
+    <section class="slide" data-slide="19" data-title="jira-to-deploy 工作流">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>4.1.2. jira-to-deploy：交付链路 6 → 3</h2>
+        <h2>4.1.2. jira-to-deploy skill：简化AI Coding交付链路</h2>
         <h3>以前 · 6 步 · 任务链</h3>
         <div class="flow-steps">
           <span class="flow-step">① 人工理解需求（深）</span>
@@ -2046,7 +2058,7 @@
           <span class="flow-arrow">→</span>
           <span class="flow-step">⑥ 提交代码</span>
         </div>
-        <h3>现在 · 3 步 · 预定义工作流</h3>
+        <h3>现在 · 3 步 · 工作流</h3>
         <div class="flow-steps">
           <span class="flow-step">① 人工理解需求（浅）</span>
           <span class="flow-arrow">→</span>
@@ -2077,23 +2089,27 @@
               <span class="flow-node">P4 更新工单</span>
             </div>
             <div class="stage-row stage-row--tools">
-              <span class="stage-tool"><b>jira-task-delivery</b><b>atlassian</b></span>
+              <span class="stage-tool"><b class="tool-skill">jira-task-delivery</b><b class="tool-mcp">atlassian</b></span>
               <span class="stage-gap"></span>
               <span class="stage-tool stage-tool--empty"></span>
               <span class="stage-gap"></span>
-              <span class="stage-tool"><b>torna-api-extractor</b></span>
+              <span class="stage-tool"><b class="tool-skill">torna-api-extractor</b></span>
               <span class="stage-gap"></span>
               <span class="stage-tool stage-tool--empty"></span>
               <span class="stage-gap"></span>
-              <span class="stage-tool"><b>playwright-verify</b><b>playwright</b></span>
+              <span class="stage-tool"><b class="tool-skill">playwright-verify</b><b class="tool-mcp">playwright</b></span>
               <span class="stage-gap"></span>
               <span class="stage-tool stage-tool--empty"></span>
               <span class="stage-gap"></span>
-              <span class="stage-tool"><b>git-commit-conventions</b></span>
+              <span class="stage-tool"><b class="tool-skill">git-commit-conventions</b></span>
               <span class="stage-gap"></span>
               <span class="stage-tool stage-tool--empty"></span>
               <span class="stage-gap"></span>
-              <span class="stage-tool"><b>jira-task-delivery</b></span>
+              <span class="stage-tool"><b class="tool-skill">jira-task-delivery</b></span>
+            </div>
+            <div class="tool-legend">
+              <span class="lg-skill"><i></i>skill：jira-task-delivery / torna-api-extractor / playwright-verify / git-commit-conventions</span>
+              <span class="lg-mcp"><i></i>mcp：atlassian / playwright</span>
             </div>
           </div>
         </div>
@@ -2102,10 +2118,10 @@
     </section>
 
     <!-- Slide 22: 4.1.3 交付闸口 · 4 次人工确认（原 slide 21 下半部分，独立成页） -->
-    <section class="slide" data-slide="22" data-title="交付闸口：4 次人工确认">
+    <section class="slide" data-slide="20" data-title="交付闸口：4 次人工确认">
       <div class="grid-bg"></div>
       <div class="slide-content">
-        <h2>4.1.3. 交付闸口：AI 只停 4 次</h2>
+        <h2>4.1.3. 4个交付闸口：减少来回对话</h2>
         <p>Coding 前 1 问、交付前 2 问、交付后 1 问 —— 其余环节全部自动推进，人只在闸口上做判断。</p>
         <div class="gate-board">
           <figure>
@@ -2129,30 +2145,30 @@
     </section>
 
     <!-- Slide 18: 4.2 回放平台 -->
-    <section class="slide" data-slide="23" data-title="回放平台：痛点与成本">
+    <section class="slide" data-slide="21" data-title="回放平台：痛点与成本">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <div class="section-header">
           <div class="section-icon">🎬</div>
-          <h2>4.2. 回放平台：痛点与成本</h2>
+          <h2>4.2. AI Coding实战：录制回放平台</h2>
         </div>
         <div class="two-col">
           <div>
             <h3>4.2.1. 解决的痛点</h3>
             <ul>
-              <li>用户报错，前端在本地复现不出来</li>
-              <li>即便给了截图，也常常表述不清</li>
-              <li>前端交互复杂，口述难以复现操作序列</li>
+              <li>用户报错，前端在本机复现不出来</li>
+              <li>即便给了截图，用户也常常表述不清，无法清晰获取用户操作链路</li>
+              <li>页面的交互、功能复杂，口述难以复现操作序列</li>
             </ul>
            
           
           </div>
           <div>
-            <h3>4.2.2. 成本</h3>
+            <h3>4.2.2. 3个成本</h3>
             <ul>
               <li><strong>沟通成本</strong>：省掉研发与用户来回确认</li>
               <li><strong>开发成本</strong>：总工时一天（技术调研 + 3 个版本迭代 + 部署）</li>
-              <li><strong>排错成本</strong>：按回放定位用户类型、平台，无需用户提供账号 / 分析方案 ID</li>
+              <li><strong>排错成本</strong>：按回放视频来定位用户类型、使用平台，基本无需用户提供账号或工单信息</li>
             </ul>
            
           </div>
@@ -2163,29 +2179,34 @@
              </div>
       </div>
     </section>
-    <section class="slide" data-slide="24" data-title="回放平台：回放实拍">
+    <section class="slide" data-slide="22" data-title="回放平台：回放实拍">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <h3>4.2.3. 用户操作逐帧可查</h3>
+         <div>
+                 <h4 style="margin:0 0 .5rem">录制回放平台</h4>
+                 <img src="images/replay-5.png" style="max-height:min(200px,24vh)" alt="回放平台管理台会话列表：9,909 个会话、5,339,668 事件、3,758.6 MB" class="screenshot" onclick="openLightbox(this)">
+               </div>
         <div class="two-col">
+          
           <div>
             <h4 style="margin-top:1rem;margin-bottom:20px">数据生产交付系统</h4>
-            <img src="images/replay-3.png" style="max-height:min(340px, 38vh)" alt="会话回放详情：2,033 事件、1.5MB、可 8x 播放" class="screenshot" onclick="openLightbox(this)">
+            <img src="images/replay-3.png" style="height:min(280px,34vh);width:auto" alt="会话回放详情：2,033 事件、1.5MB、可 8x 播放" class="screenshot" onclick="openLightbox(this)">
           </div>
           <div>
             <h4 style="margin-top:1rem;margin-bottom:20px">会员中心系统</h4>
-            <img src="images/replay-4.png" style="max-height:min(340px, 38vh)" alt="会话回放详情：生物信息分析填单页 418KB 操作序列" class="screenshot" onclick="openLightbox(this)">
+            <img src="images/replay-4.png" style="height:min(280px,34vh);width:auto" alt="会话回放详情：生物信息分析填单页 418KB 操作序列" class="screenshot" onclick="openLightbox(this)">
           </div>
         </div>
-         <div class="card">
-              <h3>平台入口</h3>
-              <p><a href="http://110.42.184.111:8787/admin" target="_blank" style="color:#94a3b8">http://110.42.184.111:8787/admin</a> 可同时多端</p>
-            </div>
+        <div class="card" style="margin-top:40px">
+                 <h3 style="font-size:1.05rem;margin-bottom:.4rem">测试环境平台入口：</h3>
+                 <p ><a href="http://110.42.184.111:8787/admin" target="_blank" style="color:#94a3b8">http://110.42.184.111:8787/admin</a> </p>
+               </div>
       </div>
     </section>
 
     <!-- Slide 19: Q&A -->
-    <section class="slide slide-cover" data-slide="25" data-title="Q &amp; A">
+    <section class="slide slide-cover" data-slide="23" data-title="Q &amp; A">
       <div class="grid-bg"></div>
       <div class="slide-content">
         <h1>感谢聆听</h1>
@@ -2264,48 +2285,46 @@
       {
         title: '一、AI 使用情况', icon: '🤖',
         items: [
-          { index: 2, title: '主力配置与统计窗口' },
-          { index: 3, title: '用量看板' },
-          { index: 4, title: '用量数据' }
+          { index: 2, title: '主力配置' }
         ]
       },
       {
         title: '二、主要工作场景', icon: '🎯',
         items: [
-          { index: 5, title: '三场景总览' },
-          { index: 6, title: '2.1 业务功能与接口联调' },
-          { index: 7, title: '2.2 工程化与分支治理' },
-          { index: 8, title: '2.3 缺陷修复与 UI 优化' }
+          { index: 3, title: '三场景总览' },
+          { index: 4, title: '2.1 业务功能与接口联调' },
+          { index: 5, title: '2.2 工程化与分支治理' },
+          { index: 6, title: '2.3 缺陷修复与 UI 优化' }
         ]
       },
       {
         title: '三、技术工具运用心得', icon: '🔧',
         items: [
-          { index: 9, title: '技术工具总览' },
-          { index: 10, title: '3.1 技术工具运用：插件' },
-          { index: 11, title: '3.1.1 自动化任务模块' },
-          { index: 12, title: '3.1.2 技能与 MCP 调用记录' },
-          { index: 13, title: '3.1.3 桌面宠物插件' },
-          { index: 14, title: '3.2 提示词工程 · 约束' },
-          { index: 15, title: '3.3 Harness 使用心得' },
-          { index: 16, title: '3.4 多模型、多模态' }
+          { index: 7, title: '技术工具总览' },
+          { index: 8, title: '3.1 技术工具运用：插件' },
+          { index: 9, title: '3.1.1 自动化任务模块' },
+          { index: 10, title: '3.1.2 技能与 MCP 调用记录' },
+          { index: 11, title: '3.1.3 桌面宠物插件' },
+          { index: 12, title: '3.2 提示词工程 · 约束' },
+          { index: 13, title: '3.3 Harness 使用心得' },
+          { index: 14, title: '3.4 多模型、多模态' }
         ]
       },
       {
         title: '四、实战提效情况', icon: '📦',
         items: [
-          { index: 17, title: '实战提效总览' },
-          { index: 18, title: '4.1 沉淀 8 个 Skill' },
-          { index: 19, title: '4.1.1 自检产物与闸口' },
-          { index: 20, title: '4.1.2 交付链路 6→3→1' },
-          { index: 21, title: '4.1.3 交付闸口：4 次人工确认' },
-          { index: 22, title: '4.2 回放平台：痛点与成本' },
-          { index: 23, title: '4.2 回放平台：回放实拍' }
+          { index: 15, title: '实战提效总览' },
+          { index: 16, title: '4.1 沉淀 8 个 Skill' },
+          { index: 17, title: '4.1.1 自检产物与闸口' },
+          { index: 18, title: '4.1.2 交付链路 6→3→1' },
+          { index: 19, title: '4.1.3 交付闸口：4 次人工确认' },
+          { index: 20, title: '4.2 回放平台：痛点与成本' },
+          { index: 21, title: '4.2 回放平台：回放实拍' }
         ]
       },
       {
         title: '总结', icon: '💬',
-        items: [{ index: 24, title: 'Q & A' }]
+        items: [{ index: 22, title: 'Q & A' }]
       }
     ];
 
